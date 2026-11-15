@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Ateh Ugoji. I make videos that make people feel something — video edits + strategy for startup founders who need videos that stick.">
+    <meta property="og:title" content="Ateh Ugoji">
+    <meta property="og:description" content="Cinematic Web3 content creator. Video edits + strategy for startup founders who need videos that stick.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ateh.carrd.co/assets/images/card.jpg?v=7c9e2c34">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232067FF'/%3E%3Cpolygon points='40,30 72,50 40,70' fill='white'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Inter+Tight:wght@300;400;500&family=Outfit:wght@400&display=swap" rel="stylesheet">
+
+    <title>Ateh Ugoji</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAV — Z Fellows style -->
+    <header class="navbar">
+        <div class="navbar_inner">
+            <a href="#top" class="brand" aria-label="Ateh Ugoji — home">
+                <span class="brand_text">Ateh Ugoji</span>
+            </a>
+            <nav class="navbar_links" aria-label="Main navigation">
+                <a href="#work">what i do</a>
+                <a href="#showreel">showreel</a>
+                <a href="#contact">contact</a>
+                <a href="mailto:ugojichukwuladi@gmail.com" class="btn btn-primary btn-nav">Work with Ateh</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- HERO -->
+        <section class="section_hero">
+            <div class="container hero_inner">
+                <h1 class="heading-h1">hi, i'm <span class="text-blue">ateh</span>.</h1>
+                <p class="hero_body">i make videos that make people feel something.<br>video edits + strategy for founders who need videos that stick.</p>
+            </div>
+        </section>
+
+        <!-- VIDEO — Z Fellows video-card layout: thumbnail + blue play button → modal player -->
+        <section class="section_video" id="showreel">
+            <div class="container">
+                <div class="video_card">
+                    <button type="button" class="video_thumb" id="openVideo"
+                            aria-label="Play Ateh's introduction video"
+                            data-src="assets/intro.mp4">
+                        <!-- the card IS the video's first frame: preload renders frame 1, muted + no controls -->
+                        <video class="video_preview" src="assets/intro.mp4" preload="auto"
+                               muted playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+                        <span class="play_button" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><polygon points="7,4 20,12 7,20" fill="#fff"/></svg>
+                        </span>
+                        <span class="video_tag">SHOWREEL</span>
+                    </button>
+                </div>
+                <p class="video_caption">↑ tap to play — <a class="link" href="https://www.tiktok.com/@ateh.1ne_/video/7663583332134948103" target="_blank" rel="noopener noreferrer">or watch on TikTok</a></p>
+            </div>
+        </section>
+
+        <!-- MY WORK — Z Fellows tilted-card layout (left -15° / center 0 / right +15°) -->
+        <section class="section_work" id="mywork">
+            <div class="container center">
+                <div class="chip">PORTFOLIO</div>
+                <h2 class="heading-h2">My <span class="text-blue">work</span></h2>
+                <!-- PLACEHOLDER: replace the three cards with real edit stills/links when ready.
+                     Card 1 = tilted left (-15deg), card 2 = straight, card 3 = tilted right (+15deg). -->
+                <div class="work_spread">
+                    <div class="work_card div-left">
+                        <div class="work_still work_still-1" role="img" aria-label="Edit 01 — placeholder still"></div>
+                        <div class="work_meta">
+                            <span class="work_name">edit 01</span>
+                            <span class="work_role">Edit + Strategy</span>
+                        </div>
+                    </div>
+                    <div class="work_card">
+                        <div class="work_still work_still-2" role="img" aria-label="Edit 02 — placeholder still"></div>
+                        <div class="work_meta">
+                            <span class="work_name">edit 02</span>
+                            <span class="work_role">Cinematic Edit</span>
+                        </div>
+                    </div>
+                    <div class="work_card div-right">
+                        <div class="work_still work_still-3" role="img" aria-label="Edit 03 — placeholder still"></div>
+                        <div class="work_meta">
+                            <span class="work_name">edit 03</span>
+                            <span class="work_role">Web3 Content</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT I DO -->
+        <section class="section_what" id="work">
+            <div class="container">
+                <div class="chip">WHAT I DO</div>
+                <h2 class="heading-h2">edits that move. <span class="text-blue">strategy that sticks.</span></h2>
+                <div class="card_grid">
+                    <div class="card">
+                        <h3 class="card_title">video edits</h3>
+                        <p class="card_body">cinematic edits for launches, product drops, and founder-led content — cut to hold attention, not just look good.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card_title">strategy</h3>
+                        <p class="card_body">what to post, how to hook, and why it sticks — planned around your audience and the story you're telling.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card_title">web3 content</h3>
+                        <p class="card_body">native work for teams building on-chain products, protocols, and communities — where the audience can smell fake.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOOKING FOR -->
+        <section class="section_looking" id="contact">
+            <div class="container narrow">
+                <div class="chip">LOOKING FOR</div>
+                <h2 class="heading-h2">who i work with</h2>
+                <ul class="check_list">
+                    <li>startup founders who need videos that stick — the edit and the plan behind it.</li>
+                    <li>web3 teams that want cinematic content for launches and community.</li>
+                    <li>projects that need one person for both the edit and the strategy.</li>
+                </ul>
+                <p class="lead">if that's you, email me: <a class="link" href="mailto:ugojichukwuladi@gmail.com">ugojichukwuladi@gmail.com</a></p>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section_cta">
+            <div class="container narrow center">
+                <h2 class="heading-h3 text-white">got a video that needs to stick?<br>let's make it.</h2>
+                <a href="mailto:ugojichukwuladi@gmail.com" class="btn btn-secondary btn-on-blue">Work with Ateh</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer_inner">
+            <div class="footer_links">
+                <a href="#work">what i do</a>
+                <a href="#showreel">showreel</a>
+                <a href="#contact">contact</a>
+                <a href="https://x.com/AtehOfficial/" target="_blank" rel="noopener noreferrer" aria-label="Ateh on X">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 17 17"><path d="M10.1405 7.00562L16.152 0.167969H14.7277L9.5055 6.10378L5.33762 0.167969H0.529297L6.83342 9.14475L0.529297 16.3145H1.95365L7.46504 10.0446L11.8675 16.3145H16.6758L10.1405 7.00562Z" fill="#363636"/></svg>
+                </a>
+            </div>
+            <p class="footer_note">p.s. reach me at <a class="link" href="mailto:ugojichukwuladi@gmail.com">ugojichukwuladi@gmail.com</a> — i answer messages with a clear ask.</p>
+            <p class="colophon">© <span id="year">2026</span> Ateh Ugoji</p>
+        </div>
+    </footer>
+
+    <!-- VIDEO MODAL -->
+    <div class="modal" id="videoModal" hidden>
+        <div class="modal_backdrop" data-close></div>
+        <div class="modal_body" role="dialog" aria-modal="true" aria-label="Ateh's video">
+            <button type="button" class="modal_close" id="closeVideo" aria-label="Close video">&times;</button>
+            <div class="modal_frame" id="videoFrame"></div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
