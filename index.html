@@ -4,96 +4,309 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <meta name="description" content="Ateh Ugoji. I make videos that make people feel something — video edits + strategy for startup founders who need videos that stick.">
-    <meta property="og:title" content="Ateh Ugoji">
-    <meta property="og:description" content="Cinematic Web3 content creator. Video edits + strategy for startup founders who need videos that stick.">
+    <meta name="description" content="Ateh Ugoji — Cinematic content creator, video editor, and founder of Onscript and Cinematic Streak. Video edits and strategy for startup founders who need videos that stick.">
+    <meta property="og:title" content="Ateh Ugoji — Cinematic Content Creator & Founder">
+    <meta property="og:description" content="Video edits + strategy for startup founders who need videos that stick. Founder of Onscript & Cinematic Streak.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://ateh.carrd.co/assets/images/card.jpg?v=7c9e2c34">
+    <meta property="og:image" content="assets/profile.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232067FF'/%3E%3Cpolygon points='40,30 72,50 40,70' fill='white'/%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Inter+Tight:wght@300;400;500&family=Outfit:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=Inter+Tight:wght@300;400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <title>Ateh Ugoji</title>
+    <title>Ateh Ugoji — Portfolio</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- NAV — Z Fellows style -->
+    <a class="skip_link" href="#hero">Skip to content</a>
+
+    <!-- NAV -->
     <header class="navbar">
         <div class="navbar_inner">
-            <a href="#top" class="brand" aria-label="Ateh Ugoji — home">
+            <a href="#hero" class="brand" aria-label="Ateh Ugoji — home">
+                <img class="brand_avatar" src="assets/profile.jpg" alt="" width="30" height="30">
                 <span class="brand_text">Ateh Ugoji</span>
             </a>
             <nav class="navbar_links" aria-label="Main navigation">
+                <a href="#mywork">selected work</a>
+                <a href="ventures.html">ventures</a>
                 <a href="#work">what i do</a>
-                <a href="#showreel">showreel</a>
+                <a href="#press">press</a>
                 <a href="#contact">contact</a>
-                <a href="mailto:ugojichukwuladi@gmail.com" class="btn btn-primary btn-nav">Work with Ateh</a>
+                <a href="#contact" class="btn btn-primary btn-nav">Work with Ateh</a>
             </nav>
         </div>
     </header>
 
     <main id="top">
-        <!-- HERO -->
-        <section class="section_hero">
-            <div class="container hero_inner">
-                <h1 class="heading-h1">hi, i'm <span class="text-blue">ateh</span>.</h1>
-                <p class="hero_body">i make videos that make people feel something.<br>video edits + strategy for founders who need videos that stick.</p>
-            </div>
-        </section>
+        <!-- HERO — Heyclicky OS-desktop interactive canvas (Blue Prototype) -->
+        <section class="hero-stage" id="hero">
+            <div class="stage-canvas-wrap" id="stageWrap">
+                <div class="stage-canvas" id="stageCanvas">
 
-        <!-- VIDEO — Z Fellows video-card layout: thumbnail + blue play button → modal player -->
-        <section class="section_video" id="showreel">
-            <div class="container">
-                <div class="video_card">
-                    <button type="button" class="video_thumb" id="openVideo"
-                            aria-label="Play Ateh's introduction video"
-                            data-src="assets/intro.mp4">
-                        <!-- the card IS the video's first frame: preload renders frame 1, muted + no controls -->
-                        <video class="video_preview" src="assets/intro.mp4" preload="auto"
-                               muted playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
-                        <span class="play_button" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><polygon points="7,4 20,12 7,20" fill="#fff"/></svg>
+                    <!-- Top-left Mac window -->
+                    <div class="dec stage-side stage-side-left mw fx" data-x="110" data-y="68" data-fx="win-left">
+                        <div class="mw-frame">
+                            <div class="mw-bar">
+                                <span class="mw-dots" aria-hidden="true"><span class="mw-dot-close"></span><span class="mw-dot-min"></span><span class="mw-dot-zoom"></span></span>
+                                <span class="mw-title">portrait.png</span>
+                                <span class="mw-bar-x" aria-hidden="true">×</span>
+                            </div>
+                            <div class="mw-screen stage-screen-portrait">
+                                <img src="assets/portrait.png" alt="Ateh Ugoji studio portrait" loading="lazy">
+                            </div>
+                        </div>
+                        <span class="mw-caption">portrait.png</span>
+                    </div>
+
+                    <!-- Top-center Mac window -->
+                    <div class="dec stage-side mw fx" data-x="527" data-y="24" data-fx="win-tc">
+                        <div class="mw-frame">
+                            <div class="mw-bar">
+                                <span class="mw-dots" aria-hidden="true"><span class="mw-dot-close"></span><span class="mw-dot-min"></span><span class="mw-dot-zoom"></span></span>
+                                <span class="mw-title">port-harcourt.jpg</span>
+                                <span class="mw-bar-x" aria-hidden="true">×</span>
+                            </div>
+                            <div class="mw-screen" style="width: 184px; height: 104px;">
+                                <img src="assets/stage-speaking.jpg" alt="Ateh speaking on stage in Port Harcourt" loading="lazy">
+                            </div>
+                        </div>
+                        <span class="mw-caption">port-harcourt.jpg</span>
+                    </div>
+
+                    <!-- Top-right Mac window: editing timeline mock -->
+                    <div class="dec stage-side stage-side-right mw fx" data-x="996" data-y="62" data-fx="win-right">
+                        <div class="mw-frame">
+                            <div class="mw-bar">
+                                <span class="mw-dots" aria-hidden="true"><span class="mw-dot-close"></span><span class="mw-dot-min"></span><span class="mw-dot-zoom"></span></span>
+                                <span class="mw-title">cut_v4.prproj</span>
+                                <span class="mw-bar-x" aria-hidden="true">×</span>
+                            </div>
+                            <div class="cw-body">
+                                <div class="cw-top">
+                                    <span class="cw-tc">00:01:03:14</span>
+                                    <span class="cw-fps">4K · 24FPS</span>
+                                </div>
+                                <div class="cw-tracks" aria-hidden="true">
+                                    <div class="cw-track"><span class="cw-clip cw-clip-a">V2 · grade</span><span class="cw-clip cw-clip-b">title</span></div>
+                                    <div class="cw-track"><span class="cw-clip cw-clip-c">V1 · story cut</span></div>
+                                    <div class="cw-track"><span class="cw-clip cw-clip-d">A1 · score + sfx</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="mw-caption">cut_v4.prproj</span>
+                    </div>
+
+                    <!-- Bottom-left Mac window -->
+                    <div class="dec stage-side mw fx" data-x="38" data-y="405" data-fx="win-bl">
+                        <div class="mw-frame">
+                            <div class="mw-bar">
+                                <span class="mw-dots" aria-hidden="true"><span class="mw-dot-close"></span><span class="mw-dot-min"></span><span class="mw-dot-zoom"></span></span>
+                                <span class="mw-title">community.jpg</span>
+                                <span class="mw-bar-x" aria-hidden="true">×</span>
+                            </div>
+                            <div class="mw-screen" style="width: 212px; height: 119px;">
+                                <img src="assets/community.jpg" alt="Port Harcourt builder and creator community" loading="lazy">
+                            </div>
+                        </div>
+                        <span class="mw-caption">community.jpg</span>
+                    </div>
+
+                    <!-- Bottom-right Mac window: animated GIF -->
+                    <div class="dec stage-side mw fx" data-x="1248" data-y="378" data-fx="win-br">
+                        <div class="mw-frame">
+                            <div class="mw-bar">
+                                <span class="mw-dots" aria-hidden="true"><span class="mw-dot-close"></span><span class="mw-dot-min"></span><span class="mw-dot-zoom"></span></span>
+                                <span class="mw-title">ateh.gif</span>
+                                <span class="mw-bar-x" aria-hidden="true">×</span>
+                            </div>
+                            <div class="mw-screen" style="width: 146px; height: 210px;">
+                                <img src="assets/ateh.gif" alt="Ateh in motion" loading="lazy">
+                            </div>
+                        </div>
+                        <span class="mw-caption">ateh.gif</span>
+                    </div>
+
+                    <!-- Loose looping clip -->
+                    <div class="dec stage-pop fx" data-x="440" data-y="88" data-fx="clip" data-video="assets/intro.mp4" data-title="intro_clip.mp4" role="button" tabindex="0" aria-label="Play intro clip fullscreen">
+                        <span class="stage-pop-inner" style="width: 72px; height: 72px;">
+                            <video src="assets/intro.mp4" autoplay muted loop playsinline preload="metadata"></video>
                         </span>
-                        <span class="video_tag">SHOWREEL</span>
-                    </button>
+                    </div>
+
+                    <!-- Nametag sticker -->
+                    <div class="dec stage-nametag-slot fx" data-x="1234" data-y="156">
+                        <span class="stage-nametag">
+                            <span class="nt-hdr">
+                                <b>hello</b>
+                                <span>my name is</span>
+                            </span>
+                            <span class="nt-body">ateh ✷</span>
+                        </span>
+                    </div>
+
+                    <!-- Spinning color wheel -->
+                    <div class="dec stage-ball-slot fx" data-x="802" data-y="188">
+                        <span class="stage-ball" aria-hidden="true"></span>
+                    </div>
+
+                    <!-- Desktop folders -->
+                    <div class="dec stage-folder fx" data-x="312" data-y="398" data-dialog="work" role="button" tabindex="0" aria-label="Open selected work folder">
+                        <img src="assets/folder-work.png" alt="">
+                        <span class="stage-icon-label">selected work</span>
+                    </div>
+
+                    <div class="dec stage-folder stage-folder--gear fx" data-x="1142" data-y="905" data-dialog="ventures" role="button" tabindex="0" aria-label="Open ventures folder">
+                        <img src="assets/settings-gear.png" alt="">
+                        <span class="stage-icon-label">ventures</span>
+                    </div>
+
+                    <!-- Kaomoji stickers -->
+                    <div class="dec stage-kao-slot fx" data-x="362" data-y="128">
+                        <span class="stage-kao" style="font-size: 24px; --kao-rot: -8deg;" aria-hidden="true">^ ω ^</span>
+                    </div>
+                    <div class="dec stage-kao-slot fx" data-x="1165" data-y="386">
+                        <span class="stage-kao" style="font-size: 24px; --kao-rot: 7deg;" aria-hidden="true">{ ^-^ }</span>
+                    </div>
+                    <div class="dec stage-kao-slot fx" data-x="278" data-y="498">
+                        <span class="stage-kao" style="font-size: 16px; --kao-rot: -7.7deg;" aria-hidden="true">(¬_¬)</span>
+                    </div>
+                    <div class="dec stage-kao-slot fx" data-x="868" data-y="81">
+                        <span class="stage-kao" style="font-size: 16px; --kao-rot: -7.7deg;" aria-hidden="true">¯\_(ツ)_/¯</span>
+                    </div>
+
+                    <!-- CENTERED HEADLINE BLOCK -->
+                    <div class="stage-center-abs">
+                        <div class="stage-center">
+                            <img class="hero_portrait" src="assets/profile.jpg" alt="Ateh Ugoji, cinematic content creator and founder" width="76" height="76">
+                            <h1 class="stage-headline">
+                                hi, i'm <em class="hero-headline-highlight">ateh.</em>
+                            </h1>
+                            <p class="stage-sub">
+                                i make videos that make people feel something — cinematic edits + growth strategy for founders who need videos that stick.
+                            </p>
+                            <div class="stage-actions">
+                                <a href="#contact" class="btn-gloss stage-btn btn-liquid">
+                                    <span class="gloss" aria-hidden="true"></span>
+                                    <span class="liquid-inner">Work with Ateh</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MAIN SHOWREEL MAC WINDOW -->
+                    <div class="stage-main-abs fx" data-fx="main">
+                        <div class="stage-main mw">
+                            <div class="mw-frame">
+                                <div class="mw-bar">
+                                    <span class="mw-dots" aria-hidden="true"><span class="mw-dot-close"></span><span class="mw-dot-min"></span><span class="mw-dot-zoom"></span></span>
+                                    <span class="mw-title">showreel.mp4</span>
+                                    <span class="mw-bar-x" aria-hidden="true">×</span>
+                                </div>
+                                <button type="button" class="mw-screen stage-screen-main play-hot" id="openVideo"
+                                        aria-label="Play showreel.mp4 fullscreen"
+                                        data-src="assets/intro.mp4" data-title="showreel.mp4">
+                                    <video src="assets/intro.mp4" autoplay muted loop playsinline preload="auto"></video>
+                                </button>
+                            </div>
+                            <span class="mw-caption">showreel.mp4 — tap to watch fullscreen or <a class="link" href="https://www.tiktok.com/@ateh.1ne_/video/7663583332134948103" target="_blank" rel="noopener noreferrer">open on TikTok</a></span>
+                        </div>
+                    </div>
+
                 </div>
-                <p class="video_caption">↑ tap to play — <a class="link" href="https://www.tiktok.com/@ateh.1ne_/video/7663583332134948103" target="_blank" rel="noopener noreferrer">or watch on TikTok</a></p>
             </div>
         </section>
 
-        <!-- MY WORK — Z Fellows tilted-card layout (left -15° / center 0 / right +15°) -->
+        <!-- SELECTED WORK -->
         <section class="section_work" id="mywork">
             <div class="container center">
-                <div class="chip">PORTFOLIO</div>
-                <h2 class="heading-h2">My <span class="text-blue">work</span></h2>
-                <!-- PLACEHOLDER: replace the three cards with real edit stills/links when ready.
-                     Card 1 = tilted left (-15deg), card 2 = straight, card 3 = tilted right (+15deg). -->
+                <div class="chip">SELECTED WORK</div>
+                <h2 class="heading-h2">Campaigns &amp; <span class="text-blue">films</span></h2>
+                <p class="section_sub">Stories, launches, and traction-driven campaigns built to make people feel something.</p>
+
                 <div class="work_spread">
-                    <div class="work_card div-left">
-                        <div class="work_still work_still-1" role="img" aria-label="Edit 01 — placeholder still"></div>
-                        <div class="work_meta">
-                            <span class="work_name">edit 01</span>
-                            <span class="work_role">Edit + Strategy</span>
+                    <a class="work_card div-left" href="https://lnkd.in/p/dwv7wKeZ" target="_blank" rel="noopener noreferrer">
+                        <div class="work_still work_still-1">
+                            <span class="work_pill">3 WEEKS · 100K+ VIEWS</span>
+                            <div class="work_still_copy">
+                                <span class="work_kicker">CAMPAIGN &amp; DIRECTION</span>
+                                <strong class="work_still_title">SenseiFi Growth Sprint</strong>
+                            </div>
                         </div>
-                    </div>
-                    <div class="work_card">
-                        <div class="work_still work_still-2" role="img" aria-label="Edit 02 — placeholder still"></div>
                         <div class="work_meta">
-                            <span class="work_name">edit 02</span>
-                            <span class="work_role">Cinematic Edit</span>
+                            <span class="work_name">SenseiFi</span>
+                            <span class="work_role">100K+ views, 22K visits in one day, 200+ new X followers</span>
                         </div>
-                    </div>
-                    <div class="work_card div-right">
-                        <div class="work_still work_still-3" role="img" aria-label="Edit 03 — placeholder still"></div>
+                    </a>
+
+                    <a class="work_card" href="https://octant.app/dashboard/archive/ateh-ugoji" target="_blank" rel="noopener noreferrer">
+                        <div class="work_still work_still-2">
+                            <span class="work_pill work_pill-dark">50+ FILMS · OCTANT</span>
+                            <div class="work_still_copy">
+                                <span class="work_kicker">STORYTELLING &amp; COHORT</span>
+                                <strong class="work_still_title">Cinematic Streak × Octant</strong>
+                            </div>
+                        </div>
                         <div class="work_meta">
-                            <span class="work_name">edit 03</span>
-                            <span class="work_role">Web3 Content</span>
+                            <span class="work_name">Octant / Ethereum Foundation</span>
+                            <span class="work_role">50+ films produced, 60+ creators trained, 150K+ V2 impressions</span>
                         </div>
+                    </a>
+
+                    <a class="work_card div-right" href="https://x.com/AtehOfficial/status/2078517771424412093" target="_blank" rel="noopener noreferrer">
+                        <div class="work_still work_still-3">
+                            <span class="work_pill">10+ SHORT-FORM VIDEOS</span>
+                            <div class="work_still_copy">
+                                <span class="work_kicker">STORYTELLING LEAD</span>
+                                <strong class="work_still_title">StartupSouth × OffChart NXT</strong>
+                            </div>
+                        </div>
+                        <div class="work_meta">
+                            <span class="work_name">StartupSouth Conference</span>
+                            <span class="work_role">6K+ pre-event views &amp; 100+ conference registrations</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- VENTURES TEASER (links to dedicated ventures.html) -->
+        <section class="section_ventures" id="ventures">
+            <div class="container">
+                <div class="ventures_banner">
+                    <div>
+                        <div class="chip">VENTURES</div>
+                        <h2 class="heading-h2">Beyond client edits: <span class="text-blue">what i'm building.</span></h2>
+                        <p class="ventures_lead">Two ventures started from scratch — <strong>Onscript</strong> (AI-powered cross-posting for creators) and <strong>Cinematic Streak</strong> (training African storytellers to make film-grade work).</p>
                     </div>
+                    <a href="ventures.html" class="btn btn-primary">Explore Ventures →</a>
+                </div>
+
+                <div class="venture_grid">
+                    <a class="venture_card venture_card-link" href="ventures.html#onscript">
+                        <div class="venture_header">
+                            <div>
+                                <span class="venture_badge">01 · PRODUCT</span>
+                                <h3 class="venture_title">Onscript</h3>
+                            </div>
+                            <span class="venture_arrow" aria-hidden="true">→</span>
+                        </div>
+                        <p class="venture_body">Publish once across 8 platforms with voice-adaptive AI. 500+ early users &amp; Aya HQ × Lisk backed.</p>
+                    </a>
+
+                    <a class="venture_card venture_card-link" href="ventures.html#cinematic-streak">
+                        <div class="venture_header">
+                            <div>
+                                <span class="venture_badge">02 · CREATOR COHORT</span>
+                                <h3 class="venture_title">Cinematic Streak</h3>
+                            </div>
+                            <span class="venture_arrow" aria-hidden="true">→</span>
+                        </div>
+                        <p class="venture_body">Funded at 17, backed by Octant Epoch 9, and 60+ trained storytellers—including an alumnus past 1M views.</p>
+                    </a>
                 </div>
             </div>
         </section>
@@ -106,39 +319,76 @@
                 <div class="card_grid">
                     <div class="card">
                         <h3 class="card_title">video edits</h3>
-                        <p class="card_body">cinematic edits for launches, product drops, and founder-led content — cut to hold attention, not just look good.</p>
+                        <p class="card_body">cinematic edits for product launches, founder stories, and short-form reels — cut to hold attention and make viewers feel something.</p>
                     </div>
                     <div class="card">
-                        <h3 class="card_title">strategy</h3>
-                        <p class="card_body">what to post, how to hook, and why it sticks — planned around your audience and the story you're telling.</p>
+                        <h3 class="card_title">growth strategy</h3>
+                        <p class="card_body">what to film, how to hook, and how to ship consistently — built around measurable traction, distribution, and conversion.</p>
                     </div>
                     <div class="card">
-                        <h3 class="card_title">web3 content</h3>
-                        <p class="card_body">native work for teams building on-chain products, protocols, and communities — where the audience can smell fake.</p>
+                        <h3 class="card_title">launch &amp; brand films</h3>
+                        <p class="card_body">story-driven films for product launches, cohorts, and live events — crafted to hold attention instead of sounding like generic marketing.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- LOOKING FOR -->
+        <!-- PRESS & FEATURES -->
+        <section class="section_press" id="press">
+            <div class="container">
+                <div class="chip">PRESS &amp; WRITING</div>
+                <h2 class="heading-h2">In the <span class="text-blue">press.</span></h2>
+                <div class="press_list">
+                    <a class="press_row" href="https://www.techblit.com/he-lost-everything-in-the-bear-market-and-built-onscript-anyway" target="_blank" rel="noopener noreferrer">
+                        <div>
+                            <span class="press_pub">TECHBLIT · FEATURE STORY</span>
+                            <h3 class="press_title">He Lost Everything in the Bear Market and Built Onscript Anyway</h3>
+                        </div>
+                        <span class="press_arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="press_row" href="https://octant.substack.com/p/whos-bringing-eth-to-life-meet-octants-epoch-9-cohort-2" target="_blank" rel="noopener noreferrer">
+                        <div>
+                            <span class="press_pub">OCTANT SUBSTACK · COHORT PROFILE</span>
+                            <h3 class="press_title">Who's Bringing ETH to Life — Meet Octant's Epoch 9 Cohort</h3>
+                        </div>
+                        <span class="press_arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="press_row" href="https://octant.app/dashboard/archive/ateh-ugoji" target="_blank" rel="noopener noreferrer">
+                        <div>
+                            <span class="press_pub">OCTANT APP · PUBLIC FUND ARCHIVE</span>
+                            <h3 class="press_title">Cinematic Streak V2 — Ethereum Foundation Epoch 9 Results</h3>
+                        </div>
+                        <span class="press_arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOOKING FOR / CONTACT -->
         <section class="section_looking" id="contact">
             <div class="container narrow">
                 <div class="chip">LOOKING FOR</div>
                 <h2 class="heading-h2">who i work with</h2>
                 <ul class="check_list">
-                    <li>startup founders who need videos that stick — the edit and the plan behind it.</li>
-                    <li>web3 teams that want cinematic content for launches and community.</li>
-                    <li>projects that need one person for both the edit and the strategy.</li>
+                    <li>startup founders who need videos that stick — both the edit and the strategy behind it.</li>
+                    <li>tech startups and founder-led brands that want cinematic storytelling for launches and growth.</li>
+                    <li>teams that want one operator who can script, direct, edit, and drive distribution.</li>
                 </ul>
                 <p class="lead">if that's you, email me: <a class="link" href="mailto:ugojichukwuladi@gmail.com">ugojichukwuladi@gmail.com</a></p>
+                <div class="contact_pills">
+                    <button type="button" class="btn btn-primary btn-sm" id="copyEmailBtn" data-email="ugojichukwuladi@gmail.com">Copy email</button>
+                    <a class="btn btn-ghost btn-sm" href="https://ng.linkedin.com/in/ateh-ugoji-066847373" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    <a class="btn btn-ghost btn-sm" href="https://x.com/AtehOfficial/" target="_blank" rel="noopener noreferrer">X (@AtehOfficial) ↗</a>
+                </div>
+                <p class="copy_status" id="copyStatus" aria-live="polite"></p>
             </div>
         </section>
 
         <!-- CTA -->
         <section class="section_cta">
             <div class="container narrow center">
-                <h2 class="heading-h3 text-white">got a video that needs to stick?<br>let's make it.</h2>
-                <a href="mailto:ugojichukwuladi@gmail.com" class="btn btn-secondary btn-on-blue">Work with Ateh</a>
+                <h2 class="heading-h3 text-white">got a launch or story that needs to stick?<br>let's make it.</h2>
+                <a href="mailto:ugojichukwuladi@gmail.com?subject=Project%20Inquiry%20—%20Ateh%20Ugoji" class="btn btn-secondary btn-on-blue">Work with Ateh</a>
             </div>
         </section>
     </main>
@@ -147,9 +397,12 @@
     <footer class="footer">
         <div class="container footer_inner">
             <div class="footer_links">
+                <a href="#mywork">selected work</a>
+                <a href="ventures.html">ventures</a>
                 <a href="#work">what i do</a>
-                <a href="#showreel">showreel</a>
+                <a href="#press">press</a>
                 <a href="#contact">contact</a>
+                <a href="https://ng.linkedin.com/in/ateh-ugoji-066847373" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href="https://x.com/AtehOfficial/" target="_blank" rel="noopener noreferrer" aria-label="Ateh on X">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 17 17"><path d="M10.1405 7.00562L16.152 0.167969H14.7277L9.5055 6.10378L5.33762 0.167969H0.529297L6.83342 9.14475L0.529297 16.3145H1.95365L7.46504 10.0446L11.8675 16.3145H16.6758L10.1405 7.00562Z" fill="#363636"/></svg>
                 </a>
@@ -159,12 +412,44 @@
         </div>
     </footer>
 
-    <!-- VIDEO MODAL -->
-    <div class="modal" id="videoModal" hidden>
-        <div class="modal_backdrop" data-close></div>
-        <div class="modal_body" role="dialog" aria-modal="true" aria-label="Ateh's video">
-            <button type="button" class="modal_close" id="closeVideo" aria-label="Close video">&times;</button>
-            <div class="modal_frame" id="videoFrame"></div>
+    <!-- CURSOR PLAY TRACKER -->
+    <div class="play-tracker" id="playTracker" hidden aria-hidden="true">▶ play this video</div>
+
+    <!-- FOLDER DIALOG -->
+    <div class="dialog-veil" id="folderDialog" hidden>
+        <div class="stage-dialog mw" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+            <div class="mw-frame">
+                <div class="mw-bar">
+                    <span class="mw-dots" aria-hidden="true">
+                        <span class="mw-dot-close"></span>
+                        <span class="mw-dot-min"></span>
+                        <button type="button" class="mw-dot-zoom mw-dot-btn" id="closeDialogBtn" aria-label="Close dialog"></button>
+                    </span>
+                    <span class="mw-title" id="dialogTitle">folder</span>
+                    <span class="mw-bar-x" aria-hidden="true">×</span>
+                </div>
+                <div class="dialog-body" id="dialogBody"></div>
+            </div>
+            <span class="mw-caption" id="dialogCaption">finder</span>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN MAC VIDEO LIGHTBOX -->
+    <div class="lb-veil" id="videoModal" hidden>
+        <div class="lb-win mw" role="dialog" aria-modal="true" aria-label="Ateh's showreel">
+            <div class="mw-frame">
+                <div class="mw-bar">
+                    <span class="mw-dots" aria-hidden="true">
+                        <button type="button" class="mw-dot-close mw-dot-btn" id="closeVideo" aria-label="Close video"></button>
+                        <span class="mw-dot-min"></span>
+                        <span class="mw-dot-zoom"></span>
+                    </span>
+                    <span class="mw-title" id="videoModalTitle">showreel.mp4</span>
+                    <button type="button" class="mw-bar-close-btn" id="closeVideoX" aria-label="Close video">×</button>
+                </div>
+                <div class="mw-screen lb-screen" id="videoFrame"></div>
+            </div>
+            <span class="mw-caption" id="videoModalCaption">showreel.mp4</span>
         </div>
     </div>
 
