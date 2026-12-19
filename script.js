@@ -176,7 +176,8 @@ document.addEventListener('DOMContentLoaded', () => {
             dialogTitle.textContent = 'selected work';
             dialogCaption.textContent = 'selected-work.app';
             dialogBody.innerHTML = `
-                <a class="dlg-item" href="#mywork"><span>Campaigns &amp; films</span><span>↓</span></a>
+                <a class="dlg-item" href="#mywork"><span>The films</span><span>↓</span></a>
+                <a class="dlg-item" href="#campaigns"><span>Campaigns &amp; results</span><span>↓</span></a>
                 <a class="dlg-item" href="#work"><span>Video edits + strategy</span><span>↓</span></a>
                 <a class="dlg-item" href="#press"><span>In the press</span><span>↓</span></a>
             `;
@@ -184,9 +185,9 @@ document.addEventListener('DOMContentLoaded', () => {
             dialogTitle.textContent = 'ventures';
             dialogCaption.textContent = 'ventures.app';
             dialogBody.innerHTML = `
-                <a class="dlg-item" href="ventures.html"><span>All ventures</span><span>→</span></a>
-                <a class="dlg-item" href="ventures.html#onscript"><span>Onscript</span><span>→</span></a>
-                <a class="dlg-item" href="ventures.html#cinematic-streak"><span>Cinematic Streak</span><span>→</span></a>
+                <a class="dlg-item" href="/ventures/"><span>All ventures</span><span>→</span></a>
+                <a class="dlg-item" href="/ventures/#onscript"><span>Onscript</span><span>→</span></a>
+                <a class="dlg-item" href="/ventures/#cinematic-streak"><span>Cinematic Streak</span><span>→</span></a>
                 <a class="dlg-item" href="#press"><span>Press &amp; writing</span><span>↓</span></a>
             `;
         }
@@ -263,5 +264,30 @@ document.addEventListener('DOMContentLoaded', () => {
             if (modal && !modal.hidden) closeVideoLightbox();
             if (folderDialog && !folderDialog.hidden) closeFolderDialog();
         }
+    });
+    // 7. Selected work video wall: play on hover (desktop) or while on screen (touch), open fullscreen on click
+    const wallTiles = document.querySelectorAll('.wall-tile[data-video]');
+    const canHover = window.matchMedia('(hover: hover)').matches;
+    const inView = !canHover && 'IntersectionObserver' in window
+        ? new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const v = entry.target.querySelector('video');
+                if (!v) return;
+                if (entry.isIntersecting) v.play().catch(() => {});
+                else v.pause();
+            });
+        }, { threshold: 0.6 })
+        : null;
+
+    wallTiles.forEach((tile) => {
+        const v = tile.querySelector('video');
+        if (v && canHover) {
+            tile.addEventListener('mouseenter', () => v.play().catch(() => {}));
+            tile.addEventListener('mouseleave', () => v.pause());
+        }
+        if (inView) inView.observe(tile);
+        tile.addEventListener('click', () => {
+            openVideoLightbox(tile.getAttribute('data-video'), tile.getAttribute('data-title') || 'film.mp4');
+        });
     });
 });

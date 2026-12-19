@@ -400,63 +400,6 @@ a { color: inherit; }
 }
 .stage-screen-portrait img { object-position: center top; }
 
-/* timeline mock inside cut_v4.prproj window */
-.cw-body {
-    padding: 11px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    background: var(--white);
-}
-.cw-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10.5px;
-    color: var(--m);
-}
-.cw-tc { font-weight: 700; color: var(--k); }
-.cw-tracks { display: flex; flex-direction: column; gap: 5px; }
-.cw-track {
-    display: flex;
-    gap: 4px;
-    height: 18px;
-    background: var(--c-soft);
-    border-radius: 5px;
-    padding: 2px;
-}
-.cw-clip {
-    font-size: 9.5px;
-    font-weight: 700;
-    border-radius: 3px;
-    padding: 0 6px;
-    display: inline-flex;
-    align-items: center;
-    white-space: nowrap;
-}
-.cw-clip-a { background: var(--b); color: var(--white); width: 62%; }
-.cw-clip-b { background: var(--white); border: 1px solid var(--line); color: var(--k); width: 34%; }
-.cw-clip-c { background: #363940; color: var(--white); width: 88%; }
-.cw-clip-d { background: #ded7c6; color: var(--k); width: 76%; }
-
-/* loose looping clip */
-.stage-pop { z-index: 3; }
-.stage-pop-inner {
-    display: block;
-    border-radius: 9px;
-    background: #0e1116;
-    overflow: hidden;
-    box-shadow: 0 10px 26px rgba(14, 17, 22, 0.16);
-}
-.stage-pop video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    pointer-events: none;
-}
-
 /* folders */
 .stage-folder {
     display: flex;
@@ -584,7 +527,7 @@ a { color: inherit; }
 
 .stage-headline {
     font-family: var(--font-serif);
-    font-size: clamp(46px, 5.2vw, 72px);
+    font-size: clamp(38px, 4.2vw, 58px);
     font-weight: 400;
     line-height: 0.98;
     letter-spacing: -0.02em;
@@ -748,7 +691,131 @@ a { color: inherit; }
     color: var(--m);
 }
 
-/* --- selected work — tilted 3-card spread + credits --- */
+/* --- worked with: scrolling client banner --- */
+
+.section_trust { padding: 28px 0 8px; text-align: center; }
+.trust_label {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--m);
+    margin-bottom: 14px;
+}
+.trust_marquee {
+    display: flex;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.trust_track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 64px;
+    padding-right: 64px;
+    margin: 0;
+    list-style: none;
+    animation: trust-scroll 28s linear infinite;
+}
+.trust_track li {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 2.4vw, 34px);
+    color: var(--k);
+    opacity: 0.72;
+    white-space: nowrap;
+}
+.trust_marquee:hover .trust_track { animation-play-state: paused; }
+@keyframes trust-scroll { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+    .trust_track { animation: none; }
+    .trust_track[aria-hidden="true"] { display: none; }
+    .trust_marquee { justify-content: center; flex-wrap: wrap; }
+}
+
+/* --- selected work — video wall --- */
+
+.section_reel { padding: 56px 0 40px; }
+
+.reel_wall {
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: clamp(150px, 15vw, 210px);
+    gap: 34px 18px;
+    text-align: left;
+}
+
+.wall-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    min-height: 0;
+}
+.wall-tile[data-video] { cursor: pointer; }
+.wall-tile--feature { grid-column: span 2; grid-row: span 2; }
+.wall-tile--tall { grid-row: span 2; }
+
+.wall-media {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0e1116;
+    box-shadow: 0 10px 30px rgba(14, 17, 22, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.wall-tile[data-video]:hover .wall-media,
+.wall-tile[data-video]:focus-visible .wall-media {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(14, 17, 22, 0.2);
+}
+.wall-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.wall-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(135deg, #14181f 0 8px, #191e26 8px 16px);
+    color: rgba(255, 255, 255, 0.5);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+}
+
+.wall-cap {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--m);
+}
+.wall-cap b { color: var(--k); font-weight: 600; }
+
+@media (max-width: 767px) {
+    .reel_wall { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 26px; }
+    .wall-tile--feature, .wall-tile--tall { grid-column: auto; grid-row: auto; }
+    .wall-media { flex: none; aspect-ratio: 16 / 9; }
+    .wall-tile--tall .wall-media { aspect-ratio: 9 / 16; max-height: 72vh; }
+}
+
+/* --- campaigns — tilted 3-card spread + credits --- */
 
 .section_work { padding: 36px 0 80px; }
 
@@ -842,6 +909,8 @@ a { color: inherit; }
 }
 
 .work_still_title {
+    display: block;
+    margin: 0;
     font-family: var(--font-tight);
     font-size: 26px;
     font-weight: 600;
@@ -1440,4 +1509,9 @@ a { color: inherit; }
 @media print {
     .navbar, .lb-veil, .dialog-veil, .play-tracker { display: none; }
     body { background: #fff; font-size: 12pt; }
+}
+
+.stage-sub-name {
+    font-weight: 700;
+    color: var(--k);
 }

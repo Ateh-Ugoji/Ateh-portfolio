@@ -2,7 +2,7 @@
 
 Static portfolio site for **Ateh Ugoji** — cinematic content creator, video editor, and founder of **Onscript** and **Cinematic Streak**.
 
-Built with plain HTML, CSS, and progressive vanilla JavaScript (`index.html`, `ventures.html`, `styles.css`, `script.js`, and local media in `assets/`).
+Built with plain HTML, CSS, and progressive vanilla JavaScript (`index.html`, `ventures/index.html` served at `/ventures/`, `styles.css`, `script.js`, and local media in `assets/`).
 
 ---
 
