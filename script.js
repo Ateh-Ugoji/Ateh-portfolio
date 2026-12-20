@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     openBtn && openBtn.addEventListener('click', () => {
-        const src = openBtn.getAttribute('data-src') || 'assets/intro.mp4';
+        const src = openBtn.getAttribute('data-src') || '/assets/intro.mp4';
         const title = openBtn.getAttribute('data-title') || 'showreel.mp4';
         openVideoLightbox(src, title);
     });
