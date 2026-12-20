@@ -34,6 +34,66 @@ This has gone wrong twice on the about heading alone.
 - The award is **one step in the story, not the identity**. Mention it; don't lead
   everything with it.
 
+## The design system
+
+Everything is defined in `styles.css`. **Use the tokens and the existing classes.**
+Never invent a new font, colour, radius or spacing value for one section — that is
+how the case-study pages ended up in a serif face on a page that uses none.
+
+### Colour (`:root`)
+
+| Token | Value | Used for |
+|---|---|---|
+| `--c` | `#FCF9EF` | cream page background |
+| `--c-soft` | `#F4EFE2` | warm cream surface |
+| `--white` | `#ffffff` | cards, chips, Mac window frames |
+| `--k` | `#0e1116` | ink: headings, strong text |
+| `--m` | `#5d6470` | muted grey: all body copy |
+| `--b` | `#2067FF` | the one accent blue |
+| `--line` | `rgba(14,17,22,0.12)` | every border |
+| `--radius` | `14px` | cards, media, surfaces |
+| `--measure` | `1180px` | `.container` max width |
+
+One accent only. Blue is for `.text-blue` in headings, links, stat numbers,
+`.card_title` and the primary button. Nothing else gets a colour.
+
+### Type
+
+Four faces, each with a job. Do not mix them up.
+
+| Font | Token | Used for |
+|---|---|---|
+| **Inter Tight** | `--font-tight` | **all headings** — `.heading-h2`, `.heading-h3`, `.card_title`, case-study titles. Weight **500**, letter-spacing `-0.02em` |
+| **Inter** | `--font-sans` | body copy. 17px / 1.6, colour `--m` |
+| **Instrument Serif** | `--font-serif` | the hero headline and pull-quotes **only**. Weight 400, often italic for the blue part |
+| **Outfit** | `--font-alt` | the hero sub-line and button labels only |
+
+Scale: `.heading-h2` `clamp(32px, 5vw, 52px)`, `.heading-h3` `clamp(28px, 4vw, 42px)`,
+`.card_title` 24px, body 17px, `.section_sub` 18px, `.chip` 12px uppercase with
+`0.12em` tracking. Headings on this site are **lowercase** except proper nouns.
+
+### Spacing rhythm
+
+- Sections: `padding: 60px 0 70px` desktop, `48px 0` on mobile. Up to `90px` for
+  the closing CTA band.
+- `.chip` and `.heading-h2` each carry `margin-bottom: 24px`. Don't add more on top.
+- Grids and card rows: `gap: 20px`.
+- Card padding: `30px 26px`.
+- Reading column: `max-width: 680–760px`. Never run body copy to the full 1180px.
+
+### Surfaces
+
+A card is: `background: var(--white)`, `border: 1px solid var(--line)`,
+`border-radius: var(--radius)`, `padding: 30px 26px`. Stat tiles, service cards and
+case-study stats all use exactly this. Media blocks use the same radius on `#0e1116`.
+
+### Checking a new page against it
+
+Open it next to the home page at the same width and compare, in this order:
+heading font (must be Inter Tight, not serif) → body colour (`--m`, not ink) →
+card border and radius → section padding → whether anything introduced a
+second accent colour.
+
 ## Facts (verified — don't paraphrase them into something else)
 
 | Fact | Detail |
