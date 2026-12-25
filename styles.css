@@ -1722,3 +1722,103 @@ a { color: inherit; }
 @media (max-width: 860px) {
     .venture_film { margin-top: 32px; }
 }
+
+/* --- posts quoted from X, as a story thread --------------------------------
+   Static cards on purpose: X's own embed script is ~200 KB of third-party
+   JS per page, it ignores the design system and it tracks the reader. The
+   text and the counts here are the real ones; each card links to the post. */
+
+.xthread { margin: 56px auto 0; max-width: 760px; }
+.xthread .heading-h3 { margin-bottom: 10px; }
+.xthread_lead {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--m);
+    margin-bottom: 30px;
+}
+
+.xpost_list { list-style: none; margin: 0; padding: 0; }
+.xpost_item { position: relative; padding-left: 26px; padding-bottom: 28px; }
+
+/* a thin rule joins the posts so they read as one run of events */
+.xpost_item::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 7px;
+    bottom: -7px;
+    width: 1px;
+    background: var(--line);
+}
+.xpost_item:last-child { padding-bottom: 0; }
+.xpost_item:last-child::before { bottom: auto; height: 14px; }
+.xpost_item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--b);
+}
+
+.xpost_beat {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    color: var(--k);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.xpost {
+    display: block;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.xpost:hover,
+.xpost:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(14, 17, 22, 0.1);
+}
+
+.xpost_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+}
+.xpost_head b { color: var(--k); font-weight: 600; }
+.xpost_handle, .xpost_date { color: var(--m); }
+.xpost_date { margin-left: auto; }
+
+.xpost_text {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--m);
+}
+
+.xpost_meta {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--b);
+}
+
+@media (max-width: 767px) {
+    .xthread { margin-top: 40px; }
+    .xpost_item { padding-left: 20px; }
+    .xpost { padding: 18px; }
+    .xpost_date { margin-left: 0; width: 100%; }
+}

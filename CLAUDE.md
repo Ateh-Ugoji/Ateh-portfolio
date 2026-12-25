@@ -156,11 +156,22 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   short copy: a 2–4 word kicker, a short title, a one-line client name and one line
   of results. Longer copy breaks the row.
 - **Work with Ateh** buttons open a pre-written inquiry email, not an anchor.
+- **Quoted X posts** (`.xthread` on `/ventures/`) are **static cards, not X's
+  embed script** — that script is ~200 KB of third-party JS per page, ignores
+  the design system and tracks the reader. The text and the counts are real,
+  pulled with `escape9th/x-post-reader` (free fxtwitter mirror, no key); each
+  card links to the post. Its bundled CLI prints a `--cursor` hint but never
+  accepts the flag, so paging past the newest 50 needs a direct call to
+  `https://api.fxtwitter.com/2/profile/<handle>/media?count=50&cursor=...`.
+  Quote verbatim, mark any cut with an ellipsis, and never invent a post.
 - **The sticky nav bar on mobile** carries only `selected work`, `ventures` and
   `what i do` (Ateh, 25 Dec) — about, press and contact get `.nav-secondary`
   and are hidden under 768px, since six links wrapped to three lines. The
   button is absolutely positioned up on the logo's line; its `top`/`right` must
   repeat `.navbar_inner`'s own 14px/28px padding or it sits on the screen edge.
+  **The nav is copied into every page**, so `.nav-secondary` has to be added to
+  all five (`index`, `ventures`, and the three under `work/`) — tagging only
+  the home page left every other page overflowing at 375px.
 
 ## Page weight
 
