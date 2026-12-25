@@ -185,6 +185,17 @@ Set up from [openaeo](https://github.com/wespreadjam/openaeo): Person schema,
 canonical and absolute OG URLs on ateh.com, `robots.txt`, `sitemap.xml`, `llms.txt`.
 **Add every new page to `sitemap.xml` and `llms.txt`.**
 
+**The positioning, as Ateh set it (25 Dec):** "video creator and content
+strategist for tech startups" — content strategy belongs in it, not just video.
+Not a founder, not an agency, never web3 or crypto. **Port Harcourt must stay
+discoverable**: it is in the meta description, in the Person schema's `address`
+and `workLocation`, and called out in `llms.txt`, so a search for "video
+strategist Port Harcourt" can land here. `areaServed` is Worldwide — Ateh works
+with startups anywhere and must not read as Nigeria-only.
+**Never write that Ateh works *for* SenseiFi, Octant or StartupSouth.** The old
+home-page description did, which read as employment and made the Octant grant
+look like a client. Campaigns are *for* clients; Octant is a grant, always.
+
 Still to do: deploy, submit to Search Console and Bing, and make the Carrd, Notion,
 Karma HQ, X and LinkedIn bios match the startup-video line. The Notion About page
 dates the award to 2023; it is 2024.
