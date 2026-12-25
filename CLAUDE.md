@@ -129,8 +129,9 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   is on screen**, on desktop as well as mobile (Ateh, 25 Dec); click for the
   fullscreen player. Tiles keep `preload="none"`, so the loops are only fetched
   once the wall is scrolled to — that is what keeps first load ~0.5 MB. The media
-  is `object-fit: contain`, never `cover`: a mix of 16:9 and 9:16 lives here and
-  cropping someone's framing to fill a cell is not acceptable.
+  is **`object-fit: cover`**: `contain` was tried and Ateh rejected it, because it
+  shrank the vertical films into letterboxed strips. Verticals are given enough
+  rows instead (`--tall`, `grid-row: span 3`) that cover crops almost nothing.
   **Layout, from Ateh's own drawing (25 Dec) — do not rearrange this:**
   showreel stays top-left (2 cols x 2 rows); Outcome and Cresta stack beside it
   in column 3; Base and Nibel, the two verticals, sit side by side underneath
@@ -139,9 +140,8 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   A rows-grouped-by-shape version was built and rejected. New landscape films
   go into the column-3 placeholders; a new vertical starts a row with another
   vertical, never alone beside landscape tiles.
-  **The layout is unsettled** (25 Dec): a flush 3-col grid letterboxed the
-  vertical films, and rows grouped by shape were rejected too. Ateh is drawing
-  what they want — do not invent a third version before that arrives.
+  **The layout is settled** (25 Dec): Ateh drew it, this is what they drew, and
+  they approved it in those words. Do not redesign it.
 - **Cresta was made on spec**, per Ateh's own tweet ("I came across @cresta
   while doing some research... So I edited a video, telling their story. My
   pitch? To..."). Ateh settled on the caption `2026 · edit`
