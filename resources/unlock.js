@@ -1,10 +1,17 @@
 /* Resources unlock gate.
-   Three steps: follow -> email -> files. Progress is kept in localStorage so a
-   visitor who follows, leaves and comes back does not start over.
 
-   This is an honour-system gate, deliberately. X has no free way to verify a
-   follow, so anything stricter would just be theatre that punishes honest
-   people. The files are worth more in circulation than behind a real lock.
+   Four steps: paste the post -> follow -> email -> files. Progress is kept in
+   localStorage so a visitor who follows, leaves and comes back does not start
+   over.
+
+   Step 1 is not security -- it is the point. Making people fetch the link of
+   the post they came from sends them back to that post, and that traffic is
+   what lifts the post. Ateh asked for it for exactly that reason.
+
+   The whole gate is honour-system, deliberately. X has no free way to verify a
+   follow or a click, so anything stricter would be theatre that punishes
+   honest people. The files are worth more in circulation than behind a lock,
+   which is why step 3 keeps a visible skip.
 
    EMAIL: set ENDPOINT to a form service URL (Formspree, Getform, Basin and
    Buttondown all take the same POST shape) and addresses are collected there.
@@ -16,10 +23,12 @@
 
     const ENDPOINT = null; // e.g. 'https://formspree.io/f/xxxxxxx'
     const MAILTO = 'ugojichukwuladi@gmail.com';
+    const HANDLE = 'AtehOfficial';
     const KEY = 'atehResources';
+    const LAST = 4;
 
     const $ = (id) => document.getElementById(id);
-    const steps = [$('step1'), $('step2'), $('step3')];
+    const steps = [$('step1'), $('step2'), $('step3'), $('step4')];
     if (!steps[0]) return;
 
     const dots = Array.from(document.querySelectorAll('.res_dots i'));
@@ -29,7 +38,7 @@
 
     /* --- unlocking the pack buttons ------------------------------------- */
     // A pack only shows a download button once its href points at a real file.
-    // Until Ateh uploads one, say so plainly rather than offering a dead button.
+    // Until Ateh uploads one, say so plainly rather than offer a dead button.
     const setPacksUnlocked = (on) => {
         document.querySelectorAll('[data-locked]').forEach((el) => { el.hidden = on; });
         document.querySelectorAll('[data-dl]').forEach((el) => {
@@ -49,14 +58,59 @@
         });
         state.step = n;
         save();
-        if (n === 3) setPacksUnlocked(true);
+        setPacksUnlocked(n === LAST);
         if (scroll) {
             const top = document.querySelector('.res_gate').getBoundingClientRect().top;
             window.scrollBy({ top: top - 90, behavior: 'smooth' });
         }
     };
 
-    /* --- step 1: the follow ---------------------------------------------- */
+    /* --- step 1: the post ------------------------------------------------ */
+    const postField = $('post');
+    const msg1 = $('msg1');
+
+    // Matches a status link on x.com or twitter.com belonging to HANDLE.
+    const POST_RX = new RegExp(
+        '^(?:https?://)?(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/' +
+        HANDLE + '/status(?:es)?/(\\d{5,25})', 'i'
+    );
+
+    const failPost = (text) => {
+        msg1.textContent = text;
+        msg1.className = 'res_msg res_msg-err';
+        postField.classList.add('res_input-bad');
+    };
+
+    const checkPost = () => {
+        const value = postField.value.trim();
+        postField.classList.remove('res_input-bad');
+
+        if (!value) { failPost('Paste the link to one of my posts first.'); return; }
+
+        if (!POST_RX.test(value)) {
+            // Name the mistake rather than repeat the same error at them.
+            const other = value.match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status/i);
+            failPost(other
+                ? 'That post is by @' + other[1] + '. Paste one of mine — @' + HANDLE + '.'
+                : "That isn't a link to a post on X. It should look like x.com/" + HANDLE + '/status/…');
+            return;
+        }
+
+        state.post = value.split('?')[0].replace(/^(?!https?:\/\/)/, 'https://');
+        save();
+        msg1.textContent = '';
+        msg1.className = 'res_msg';
+        show(2, true);
+    };
+
+    $('next1').addEventListener('click', checkPost);
+    postField.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkPost(); } });
+    // A correct paste should just go through; no reason to make them click too.
+    postField.addEventListener('paste', () => setTimeout(() => {
+        if (POST_RX.test(postField.value.trim())) checkPost();
+    }, 40));
+
+    /* --- step 2: the follow ---------------------------------------------- */
     const tickWrap = $('tickWrap');
     const followed = $('followed');
     const hint1 = $('hint1');
@@ -85,26 +139,26 @@
     followed.addEventListener('change', (e) => {
         const on = e.target.checked;
         tickWrap.classList.toggle('res_tick-on', on);
-        $('next1').disabled = !on;
+        $('next2').disabled = !on;
         state.followed = on;
         save();
         hint1.textContent = on ? 'Thanks for the follow.' : 'Tick the box once you have followed.';
     });
 
-    $('next1').addEventListener('click', () => { if (state.followed) show(2, true); });
+    $('next2').addEventListener('click', () => { if (state.followed) show(3, true); });
 
-    /* --- step 2: the email ------------------------------------------------ */
+    /* --- step 3: the email ----------------------------------------------- */
     const emailField = $('email');
-    const msg2 = $('msg2');
-    const next2 = $('next2');
+    const msg3 = $('msg3');
+    const next3 = $('next3');
 
     // Deliberately loose: a regex cannot decide whether an address is real, and
     // a strict one mostly rejects valid addresses. This catches typos only.
     const looksLikeEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
-    const fail = (text) => {
-        msg2.textContent = text;
-        msg2.className = 'res_msg res_msg-err';
+    const failEmail = (text) => {
+        msg3.textContent = text;
+        msg3.className = 'res_msg res_msg-err';
         emailField.classList.add('res_input-bad');
     };
 
@@ -113,8 +167,8 @@
         const value = emailField.value.trim();
         emailField.classList.remove('res_input-bad');
 
-        if (!value) { fail('Pop your email in first, or skip below.'); return; }
-        if (!looksLikeEmail(value)) { fail("That does not look like an email address. Check it over?"); return; }
+        if (!value) { failEmail('Pop your email in first, or skip below.'); return; }
+        if (!looksLikeEmail(value)) { failEmail('That does not look like an email address. Check it over?'); return; }
 
         state.email = value;
         save();
@@ -126,53 +180,57 @@
                 'Hi Ateh,\n\nAdd me to the list for new packs and breakdowns.\n\nEmail: ' + value + '\n\nThanks,\n'
             );
             window.location.href = 'mailto:' + MAILTO + '?subject=' + subject + '&body=' + body;
-            msg2.textContent = 'Your mail app should be opening — send that and you are on the list.';
-            msg2.className = 'res_msg res_msg-ok';
-            setTimeout(() => show(3, true), 1200);
+            msg3.textContent = 'Your mail app should be opening — send that and you are on the list.';
+            msg3.className = 'res_msg res_msg-ok';
+            setTimeout(() => show(LAST, true), 1200);
             return;
         }
 
-        next2.disabled = true;
-        next2.textContent = 'Sending…';
-        msg2.textContent = '';
-        msg2.className = 'res_msg';
+        next3.disabled = true;
+        next3.textContent = 'Sending…';
+        msg3.textContent = '';
+        msg3.className = 'res_msg';
 
         try {
             const res = await fetch(ENDPOINT, {
                 method: 'POST',
                 headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: value, source: 'ateh.com/resources' })
+                body: JSON.stringify({ email: value, post: state.post || '', source: 'ateh.com/resources' })
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
-            show(3, true);
+            show(LAST, true);
         } catch (err) {
             // Never lose the visitor over a network error -- they did their part.
-            fail('That did not send, but you are through anyway. Files are below.');
-            setTimeout(() => show(3, true), 1400);
+            failEmail('That did not send, but you are through anyway. Files are below.');
+            setTimeout(() => show(LAST, true), 1400);
         } finally {
-            next2.disabled = false;
-            next2.textContent = 'Unlock the resources';
+            next3.disabled = false;
+            next3.textContent = 'Unlock the resources';
         }
     });
 
-    $('skip2').addEventListener('click', () => { state.skipped = true; save(); show(3, true); });
+    $('skip3').addEventListener('click', () => { state.skipped = true; save(); show(LAST, true); });
 
     document.querySelectorAll('[data-step]').forEach((b) => {
         b.addEventListener('click', () => show(Number(b.dataset.step), true));
     });
 
     /* --- restore ---------------------------------------------------------- */
+    if (state.post) postField.value = state.post;
     if (state.clicked) enableTick();
     if (state.followed) {
         followed.checked = true;
         followed.disabled = false;
         tickWrap.classList.remove('res_tick-off');
         tickWrap.classList.add('res_tick-on');
-        $('next1').disabled = false;
+        $('next2').disabled = false;
         hint1.textContent = 'Thanks for the follow.';
     }
     if (state.email) emailField.value = state.email;
 
-    const done = state.email || state.skipped;
-    show(done ? 3 : (state.followed ? 2 : 1), false);
+    let start = 1;
+    if (state.email || state.skipped) start = LAST;
+    else if (state.followed) start = 3;
+    else if (state.post) start = 2;
+    show(start, false);
 })();

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <meta name="description" content="Free resources from Ateh Ugoji, video creator and content strategist for tech startups: a personal sound effect pack, a typography pack, and the AI editing agents behind the work. Follow, drop your email, unlock.">
+    <meta name="description" content="Free resources from Ateh Ugoji, video creator and content strategist for tech startups: a personal sound effect pack, a typography pack, and the AI editing agents behind the work. Paste the post that sent you, follow, drop your email, unlock.">
     <meta property="og:title" content="Free resources — Ateh Ugoji">
     <meta property="og:description" content="The sound pack, the typography pack and the AI editing agents I use to make videos for tech startups. Free.">
     <meta property="og:type" content="website">
@@ -53,7 +53,7 @@
                     the stuff i actually <em class="hero-headline-highlight">edit with.</em>
                 </h1>
                 <p class="ventures_intro">
-                    My sound pack, my typography pack, and the AI agents that do the first pass on my edits. All free. Follow, drop your email, and they're yours.
+                    My sound pack, my typography pack, and the AI agents that do the first pass on my edits. All free. Paste the post that sent you, follow, drop your email, and they're yours.
                 </p>
             </div>
         </section>
@@ -62,13 +62,26 @@
         <section class="res_section">
             <div class="container">
                 <div class="res_gate">
-                    <div class="res_dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="res_dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
                     <div class="res_card">
                         <!-- STEP 1 -->
                         <section class="res_step" id="step1" aria-labelledby="h1-step">
-                            <p class="res_kick">step 1 of 3 · the follow</p>
-                            <h2 class="heading-h3" id="h1-step">first, follow me on <em class="text-blue">x.</em></h2>
+                            <p class="res_kick">step 1 of 4 · the post</p>
+                            <h2 class="heading-h3" id="h1-step">paste the post that <em class="text-blue">brought you here.</em></h2>
+                            <p class="res_body">
+                                Copy the link of the post of mine you came from and drop it below. Posts from other accounts won't count.
+                            </p>
+                            <label class="res_label" for="post">Post link</label>
+                            <input class="res_input" id="post" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/AtehOfficial/status/&hellip;" aria-describedby="msg1">
+                            <p class="res_msg" id="msg1" role="status"></p>
+                            <button class="btn btn-primary res_btn" id="next1" type="button">Check my post</button>
+                        </section>
+
+                        <!-- STEP 2 -->
+                        <section class="res_step" id="step2" aria-labelledby="h2-step">
+                            <p class="res_kick">step 2 of 4 · the follow</p>
+                            <h2 class="heading-h3" id="h2-step">now follow me on <em class="text-blue">x.</em></h2>
                             <p class="res_body">
                                 I post the strategy behind this work there — what I did, in what order, and what it returned. Follow, then come back to this tab and tick the box.
                             </p>
@@ -81,33 +94,34 @@
                                 <span>I followed @AtehOfficial</span>
                             </label>
                             <p class="res_hint" id="hint1">Tap follow first, then come back here.</p>
-                            <button class="btn btn-secondary res_btn" id="next1" disabled>Continue</button>
+                            <button class="btn btn-secondary res_btn" id="next2" disabled>Continue</button>
+                            <button class="res_back" data-step="1">← Use a different post</button>
                         </section>
 
                         <!-- STEP 2 -->
-                        <section class="res_step" id="step2" aria-labelledby="h2-step">
-                            <p class="res_kick">step 2 of 3 · the email</p>
-                            <h2 class="heading-h3" id="h2-step">where should i send <em class="text-blue">the next one?</em></h2>
+                        <section class="res_step" id="step3" aria-labelledby="h3-step">
+                            <p class="res_kick">step 3 of 4 · the email</p>
+                            <h2 class="heading-h3" id="h3-step">where should i send <em class="text-blue">the next one?</em></h2>
                             <p class="res_body">
                                 Drop your email and I'll send new packs and breakdowns as I make them. No schedule, no filler — only when there's something worth opening.
                             </p>
                             <form id="emailForm" novalidate>
                                 <label class="res_label" for="email">Your email</label>
-                                <input class="res_input" id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" aria-describedby="msg2">
-                                <p class="res_msg" id="msg2" role="status"></p>
-                                <button class="btn btn-primary res_btn" id="next2" type="submit">Unlock the resources</button>
+                                <input class="res_input" id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" aria-describedby="msg3">
+                                <p class="res_msg" id="msg3" role="status"></p>
+                                <button class="btn btn-primary res_btn" id="next3" type="submit">Unlock the resources</button>
                             </form>
-                            <button class="res_back" id="skip2">Skip — just show me the files</button>
-                            <button class="res_back" data-step="1">← Back</button>
+                            <button class="res_back" id="skip3">Skip — just show me the files</button>
+                            <button class="res_back" data-step="2">← Back</button>
                         </section>
 
                         <!-- STEP 3 -->
-                        <section class="res_step" id="step3" aria-labelledby="h3-step">
+                        <section class="res_step" id="step4" aria-labelledby="h4-step">
                             <div class="res_seal" aria-hidden="true">
                                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg>
                             </div>
-                            <p class="res_kick">step 3 of 3 · unlocked</p>
-                            <h2 class="heading-h3" id="h3-step">you're in. <em class="text-blue">take everything.</em></h2>
+                            <p class="res_kick">step 4 of 4 · unlocked</p>
+                            <h2 class="heading-h3" id="h4-step">you're in. <em class="text-blue">take everything.</em></h2>
                             <p class="res_body">
                                 Three packs below. Use them on client work, use them on your own — no credit needed, though I'd love to see what you cut.
                             </p>
@@ -132,7 +146,7 @@
                         <p class="res_pack_body">
                             My full personal library — the whooshes, impacts, risers and UI ticks I've collected and built across every edit on this site. The reason a cut lands.
                         </p>
-                        <p class="res_pack_meta" data-locked>Locked · complete step 1 and 2</p>
+                        <p class="res_pack_meta" data-locked>Locked · finish the steps above</p>
                         <a class="btn btn-primary btn-sm res_dl" href="" data-dl hidden>Download the pack ↓</a>
                         <p class="res_pack_meta" data-pending hidden>Unlocked — but the file isn't uploaded yet.</p>
                         <div class="cs_todo">
@@ -146,7 +160,7 @@
                         <p class="res_pack_body">
                             The typefaces, weights and title treatments behind the launch films — set up so you can drop them straight into a timeline instead of guessing at kerning.
                         </p>
-                        <p class="res_pack_meta" data-locked>Locked · complete step 1 and 2</p>
+                        <p class="res_pack_meta" data-locked>Locked · finish the steps above</p>
                         <a class="btn btn-primary btn-sm res_dl" href="" data-dl hidden>Download the pack ↓</a>
                         <p class="res_pack_meta" data-pending hidden>Unlocked — but the file isn't uploaded yet.</p>
                         <div class="cs_todo">
@@ -160,7 +174,7 @@
                         <p class="res_pack_body">
                             The AI workflows I run on my own footage: the agent that does the first assembly, and the prompts behind it. You direct, it cuts. This is the part most people are missing.
                         </p>
-                        <p class="res_pack_meta" data-locked>Locked · complete step 1 and 2</p>
+                        <p class="res_pack_meta" data-locked>Locked · finish the steps above</p>
                         <a class="btn btn-primary btn-sm res_dl" href="" data-dl hidden>Get the agents ↓</a>
                         <p class="res_pack_meta" data-pending hidden>Unlocked — but the file isn't uploaded yet.</p>
                         <div class="cs_todo">

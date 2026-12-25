@@ -176,9 +176,14 @@ Page order: hero → worked with → the films → campaigns → what i do → a
 - **`/resources/` is the lead magnet** (Ateh, 25 Dec), modelled on
   [romeoonchain's unlock page](https://romeoonchain.github.io/resources/) but
   rebuilt in this design system — his is dark/red, ours stays cream. Three
-  steps: **follow on X → email → files**. Romeo's version gates on pasting one
-  of his posts; that step was dropped on purpose, because Ateh's goal here is
-  list-building, not gatekeeping, and every extra step costs sign-ups.
+  steps: **paste the post → follow on X → email → files**.
+  **Step 1 is not security, it is the point** (Ateh, 25 Dec): making people
+  fetch the link of the post they arrived from sends them back to that post,
+  and that traffic lifts it. It was briefly dropped as friction and Ateh put it
+  back for exactly that reason — never remove it again. The regex only accepts
+  a status link on `x.com`/`twitter.com` belonging to `AtehOfficial`, names the
+  wrong handle back when someone pastes another account's post, and strips
+  tracking params before storing.
   The gate is **honour-system** and that is deliberate: X has no free way to
   verify a follow, so anything stricter is theatre that only punishes honest
   people. Progress lives in `localStorage` under `atehResources`, so a visitor
