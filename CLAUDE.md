@@ -173,6 +173,34 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   all five (`index`, `ventures`, and the three under `work/`) — tagging only
   the home page left every other page overflowing at 375px.
 
+- **`/resources/` is the lead magnet** (Ateh, 25 Dec), modelled on
+  [romeoonchain's unlock page](https://romeoonchain.github.io/resources/) but
+  rebuilt in this design system — his is dark/red, ours stays cream. Three
+  steps: **follow on X → email → files**. Romeo's version gates on pasting one
+  of his posts; that step was dropped on purpose, because Ateh's goal here is
+  list-building, not gatekeeping, and every extra step costs sign-ups.
+  The gate is **honour-system** and that is deliberate: X has no free way to
+  verify a follow, so anything stricter is theatre that only punishes honest
+  people. Progress lives in `localStorage` under `atehResources`, so a visitor
+  who follows, leaves and returns does not start over. There is a visible
+  **skip** on step 2 — never remove it, a gate with no exit reads as a trap.
+  **Email capture:** `ENDPOINT` at the top of `resources/unlock.js` is `null`,
+  so the form currently opens a pre-written email. That needs no account and
+  no third party, and it works today, but it converts badly. Setting `ENDPOINT`
+  to a Formspree/Getform/Basin/Buttondown URL is the only change needed — they
+  all take the same JSON POST. A failed POST still lets the visitor through:
+  they did their part, so never hold the files hostage to a network error.
+  **A pack only shows a download button when its `href` points at a real file**
+  (`data-dl` / `data-pending` in `resources/unlock.js`). Until Ateh uploads
+  one, the card says so. Never ship a download button that goes nowhere.
+  The three packs — sound effects, typography, editing agents — are Ateh's own
+  words; the files do not exist yet, so each card carries a `To fill in:` block
+  with the exact question. **The typography pack needs a licence check before
+  any font ships.**
+- **The nav now carries four primary links** (`selected work`, `ventures`,
+  `resources`, `what i do`). Measured at 375px: no overflow, nav height
+  unchanged at 91px. `about`, `press` and `contact` stay `.nav-secondary`.
+
 ## Page weight
 
 First load is ~0.5 MB and should stay under 0.7 MB. The hero plays a short silent loop

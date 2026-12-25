@@ -1822,3 +1822,163 @@ a { color: inherit; }
     .xpost { padding: 18px; }
     .xpost_date { margin-left: 0; width: 100%; }
 }
+
+/* --- /resources/ : the unlock gate and the packs ---------------------------
+   Tokens only -- no new font, colour or radius. The gate reuses the card
+   surface (white on --line, --radius) and the blue accent for progress. */
+
+.res_section { padding: 60px 0 70px; }
+.res_section-packs { background: var(--c-soft); }
+.res_section-why { padding-bottom: 90px; }
+
+/* the stepper */
+.res_gate { max-width: 620px; margin: 0 auto; }
+
+.res_dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 22px; }
+.res_dots i {
+    width: 28px; height: 4px; border-radius: 9px;
+    background: var(--line);
+    transition: background 0.4s ease, width 0.4s ease;
+}
+.res_dots i.on { background: var(--b); width: 44px; }
+.res_dots i.done { background: rgba(32, 103, 255, 0.4); }
+
+.res_card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+}
+
+/* only the active step is in the flow */
+.res_step { display: none; }
+.res_step.res_step-on { display: block; animation: res_in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes res_in { from { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .res_step.res_step-on { animation: none; }
+    .res_dots i { transition: none; }
+}
+
+.res_kick {
+    font-family: var(--font-sans);
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--m);
+    margin: 0 0 14px;
+}
+.res_card .heading-h3 { margin-bottom: 12px; }
+
+.res_body {
+    font-family: var(--font-sans);
+    font-size: 17px; line-height: 1.6; color: var(--m);
+    margin: 0 0 20px; max-width: 680px;
+}
+
+.res_btn { margin-top: 4px; display: inline-flex; align-items: center; }
+.res_card .res_btn { width: 100%; justify-content: center; }
+
+/* the "I followed" tick */
+.res_tick {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 16px; padding: 14px 16px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    font-family: var(--font-sans); font-size: 16px; color: var(--k);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.res_tick input { width: 18px; height: 18px; accent-color: var(--b); cursor: pointer; }
+.res_tick-off { opacity: 0.5; cursor: not-allowed; }
+.res_tick-off input { cursor: not-allowed; }
+.res_tick-on { border-color: var(--b); background: rgba(32, 103, 255, 0.05); }
+
+.res_hint {
+    font-family: var(--font-sans); font-size: 14px; color: var(--m);
+    margin: 10px 0 18px;
+}
+
+/* the email field */
+.res_label {
+    display: block;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--k);
+    margin-bottom: 8px;
+}
+.res_input {
+    width: 100%;
+    font-family: var(--font-sans); font-size: 17px; color: var(--k);
+    background: var(--c);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 16px;
+    transition: border-color 0.2s ease;
+}
+.res_input::placeholder { color: var(--m); opacity: 0.7; }
+.res_input:focus { outline: none; border-color: var(--b); }
+.res_input-bad { border-color: #c8341f; }
+
+.res_msg {
+    font-family: var(--font-sans); font-size: 14px; color: var(--m);
+    margin: 10px 0 14px; min-height: 20px;
+}
+.res_msg-err { color: #c8341f; }
+.res_msg-ok { color: var(--b); }
+
+.res_back {
+    display: block; width: 100%;
+    margin-top: 14px; padding: 4px;
+    background: none; border: 0;
+    font-family: var(--font-sans); font-size: 14px; color: var(--m);
+    text-align: center; cursor: pointer;
+}
+.res_back:hover { color: var(--k); text-decoration: underline; }
+
+/* the unlocked seal */
+.res_seal {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--b);
+    display: grid; place-items: center;
+    margin-bottom: 18px;
+}
+
+/* the three packs */
+.res_packs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    margin-top: 36px;
+}
+.res_pack {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    display: flex; flex-direction: column;
+}
+.res_pack_num {
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.12em; color: var(--b);
+    margin-bottom: 12px;
+}
+.res_pack .card_title { margin-bottom: 10px; }
+.res_pack_body {
+    font-family: var(--font-sans); font-size: 17px; line-height: 1.6; color: var(--m);
+    margin: 0 0 20px;
+}
+.res_pack_meta {
+    font-family: var(--font-sans); font-size: 14px; color: var(--m);
+    margin: auto 0 0;
+}
+.res_dl { margin-top: auto; align-self: flex-start; }
+
+.res_why { max-width: 760px; }
+.res_why .heading-h3 { margin-bottom: 20px; }
+
+@media (max-width: 991px) {
+    .res_packs { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767px) {
+    .res_section { padding: 48px 0; }
+    .res_section-why { padding-bottom: 60px; }
+    .res_card { padding: 24px 20px; }
+    .res_packs { margin-top: 28px; }
+    .res_pack { padding: 24px 20px; }
+}
+.res_lead { margin-bottom: 0; }

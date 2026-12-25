@@ -28,6 +28,7 @@ All five, including the showreel, play at https://ateh.com/
 
 - [Portfolio](https://ateh.com/): films, campaigns, services, about, awards and press, contact
 - [Ventures](https://ateh.com/ventures/): Onscript and Cinematic Streak
+- [Free resources](https://ateh.com/resources/): a personal sound effect pack, a typography pack, and the AI editing agents Ateh uses on client work. Free; gated behind an X follow and an email.
 
 ## Based in
 
