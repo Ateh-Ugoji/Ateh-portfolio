@@ -189,16 +189,31 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   people. Progress lives in `localStorage` under `atehResources`, so a visitor
   who follows, leaves and returns does not start over. There is a visible
   **skip** on step 2 — never remove it, a gate with no exit reads as a trap.
-  **Email capture:** `ENDPOINT` at the top of `resources/unlock.js` is `null`,
-  so the form currently opens a pre-written email. That needs no account and
-  no third party, and it works today, but it converts badly. Setting `ENDPOINT`
-  to a Formspree/Getform/Basin/Buttondown URL is the only change needed — they
-  all take the same JSON POST. A failed POST still lets the visitor through:
-  they did their part, so never hold the files hostage to a network error.
+  **Email capture runs on FormSubmit** (26 Dec), chosen because it needs no
+  account, no API key and no payment: you POST to
+  `https://formsubmit.co/ajax/<address>` and it forwards to that inbox.
+  Three things that will bite:
+  1. **It answers HTTP 200 with `{"success":"false"}`** when the form is not
+     yet confirmed or a submission is rejected, so `res.ok` alone reports a
+     silent failure as a success. `unlock.js` reads the `success` field.
+  2. **It refuses a request with no browser origin** ("open this page through
+     a web server"), so it cannot be tested with plain `curl` — drive it from
+     a real page.
+  3. **It needs one-time activation.** The first submission mails the inbox an
+     "Activate Form" link; submissions are held, not dropped, until it is
+     clicked. Fired 26 Dec — confirm whether Ateh clicked it before trusting
+     that sign-ups arrive.
+  The address sits in public HTML, which is not a new exposure (the same
+  address is a mailto in every page's footer), but FormSubmit hands out a
+  **random alias on confirmation — swap `ENDPOINT` to it**.
+  reCAPTCHA cannot run over AJAX, so it is off and a honeypot (`#company`,
+  off-screen) stands in; a filled honeypot is shown success and never reaches
+  the network. A failed POST still lets the visitor through: they did their
+  part, so never hold the files hostage to a network error.
   **A pack only shows a download button when its `href` points at a real file**
   (`data-dl` / `data-pending` in `resources/unlock.js`). Until Ateh uploads
   one, the card says so. Never ship a download button that goes nowhere.
-  The three packs — sound effects, typography, editing agents — are Ateh's own
+  The three packs — sound effects, typography, and Edit with Claude — are Ateh's own
   words; the files do not exist yet, so each card carries a `To fill in:` block
   with the exact question. **The typography pack needs a licence check before
   any font ships.**

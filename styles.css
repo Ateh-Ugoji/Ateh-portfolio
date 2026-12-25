@@ -1982,3 +1982,6 @@ a { color: inherit; }
     .res_pack { padding: 24px 20px; }
 }
 .res_lead { margin-bottom: 0; }
+/* Honeypot: off-screen rather than display:none, since some bots skip hidden
+   fields but not positioned ones. Never give it a visible label path. */
+.res_honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

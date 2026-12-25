@@ -13,16 +13,28 @@
    honest people. The files are worth more in circulation than behind a lock,
    which is why step 3 keeps a visible skip.
 
-   EMAIL: set ENDPOINT to a form service URL (Formspree, Getform, Basin and
-   Buttondown all take the same POST shape) and addresses are collected there.
-   While it is null the form opens a pre-written email instead, which needs no
-   account and no third party -- it works today, it just converts worse. */
+   EMAIL: addresses go to FormSubmit, which needs no account and no API key --
+   you post to its /ajax/<address> endpoint and it forwards to that inbox.
+   Picked for that reason: everything here runs at zero cost.
+
+   Two things to know about it. The address sits in ENDPOINT below, in public
+   HTML; that is not a new exposure, because the same address is already a
+   mailto link in the footer of every page, but FormSubmit also hands out a
+   random alias once the form is confirmed, and swapping ENDPOINT to the alias
+   is the better end state. Second, the form is dormant until the FIRST
+   submission triggers a confirmation email to that inbox and someone clicks
+   the link in it. Submissions before confirmation are held, not lost.
+
+   If ENDPOINT is ever set back to null, the form falls back to opening a
+   pre-written email, which still works with no third party at all. */
 
 (() => {
     'use strict';
 
-    const ENDPOINT = null; // e.g. 'https://formspree.io/f/xxxxxxx'
     const MAILTO = 'ugojichukwuladi@gmail.com';
+    // FormSubmit's AJAX path. Swap for the random alias once the form is
+    // confirmed, so the address is not sitting in public HTML.
+    const ENDPOINT = 'https://formsubmit.co/ajax/' + MAILTO;
     const HANDLE = 'AtehOfficial';
     const KEY = 'atehResources';
     const LAST = 4;
@@ -170,6 +182,11 @@
         if (!value) { failEmail('Pop your email in first, or skip below.'); return; }
         if (!looksLikeEmail(value)) { failEmail('That does not look like an email address. Check it over?'); return; }
 
+        // Honeypot: a real person never sees this field, so anything in it is
+        // a bot. Let it think it succeeded rather than telling it why it failed.
+        const honey = document.getElementById('company');
+        if (honey && honey.value) { show(LAST, true); return; }
+
         state.email = value;
         save();
 
@@ -195,9 +212,27 @@
             const res = await fetch(ENDPOINT, {
                 method: 'POST',
                 headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: value, post: state.post || '', source: 'ateh.com/resources' })
+                body: JSON.stringify({
+                    email: value,
+                    post: state.post || '',
+                    source: 'ateh.com/resources',
+                    _subject: 'New resources sign-up: ' + value,
+                    // reCAPTCHA cannot run on an AJAX post, so it has to be off
+                    // here; the honeypot below is what catches bots instead.
+                    _captcha: 'false',
+                    _honey: (document.getElementById('company') || {}).value || ''
+                })
             });
+            // FormSubmit answers 200 with {"success":"false"} when the form is
+            // not confirmed yet, so res.ok alone would report a silent failure
+            // as a success. It holds those submissions until someone clicks the
+            // activation link, so the visitor is fine either way -- but do not
+            // record a send that did not happen.
             if (!res.ok) throw new Error('HTTP ' + res.status);
+            let body = {};
+            try { body = await res.json(); } catch (e) { /* not JSON */ }
+            state.sent = String(body.success) === 'true';
+            save();
             show(LAST, true);
         } catch (err) {
             // Never lose the visitor over a network error -- they did their part.
