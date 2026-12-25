@@ -64,9 +64,9 @@
                 <a href="#mywork">selected work</a>
                 <a href="/ventures/">ventures</a>
                 <a href="#work">what i do</a>
-                <a href="#about">about</a>
-                <a href="#press">press</a>
-                <a href="#contact">contact</a>
+                <a href="#about" class="nav-secondary">about</a>
+                <a href="#press" class="nav-secondary">press</a>
+                <a href="#contact" class="nav-secondary">contact</a>
                 <a href="mailto:ugojichukwuladi@gmail.com?subject=Project%20inquiry%20%E2%80%94%20%5Byour%20company%5D&amp;body=Hi%20Ateh%2C%0A%0AI%27m%20%5Byour%20name%5D%2C%20%5Byour%20role%5D%20at%20%5Bcompany%5D.%20We%20%5Bwhat%20the%20company%20does%2C%20in%20one%20line%5D.%0A%0AWhat%20we%20need%3A%20%5Blaunch%20film%20/%20short-form%20videos%20/%20video%20strategy%20/%20something%20else%5D%0ALaunch%20date%20or%20deadline%3A%20%5Bdate%5D%0ABudget%3A%20%5Brange%5D%0AWhere%20to%20find%20us%3A%20%5Bwebsite%20or%20X%5D%0A%0AAnything%20else%3A%0A%0AThanks%2C%0A%5Byour%20name%5D" class="btn btn-primary btn-nav">Work with Ateh</a>
             </nav>
         </div>
@@ -83,14 +83,14 @@
                         <div class="mw-frame">
                             <div class="mw-bar">
                                 <span class="mw-dots" aria-hidden="true"><span class="mw-dot-close"></span><span class="mw-dot-min"></span><span class="mw-dot-zoom"></span></span>
-                                <span class="mw-title">portrait.png</span>
+                                <span class="mw-title">base.mp4</span>
                                 <span class="mw-bar-x" aria-hidden="true">×</span>
                             </div>
                             <div class="mw-screen stage-screen-portrait">
-                                <img src="/assets/portrait.jpg" alt="Ateh Ugoji studio portrait" width="420" height="556" loading="lazy">
+                                <video src="/assets/hero-base.mp4" autoplay muted loop playsinline preload="metadata" data-hover-sound aria-label="Base edit by Ateh"></video>
                             </div>
                         </div>
-                        <span class="mw-caption">portrait.png</span>
+                        <span class="mw-caption">base.mp4</span>
                     </div>
 
                     <!-- Bottom-left Mac window -->
@@ -98,14 +98,14 @@
                         <div class="mw-frame">
                             <div class="mw-bar">
                                 <span class="mw-dots" aria-hidden="true"><span class="mw-dot-close"></span><span class="mw-dot-min"></span><span class="mw-dot-zoom"></span></span>
-                                <span class="mw-title">community.jpg</span>
+                                <span class="mw-title">outcome.mp4</span>
                                 <span class="mw-bar-x" aria-hidden="true">×</span>
                             </div>
                             <div class="mw-screen" style="width: 212px; height: 119px;">
-                                <img src="/assets/community.jpg" alt="Port Harcourt builder and creator community" width="640" height="360" loading="lazy">
+                                <video src="/assets/hero-outcome.mp4" autoplay muted loop playsinline preload="metadata" data-hover-sound aria-label="Outcome launch film by Ateh"></video>
                             </div>
                         </div>
-                        <span class="mw-caption">community.jpg</span>
+                        <span class="mw-caption">outcome.mp4</span>
                     </div>
 
                     <!-- Bottom-right Mac window: animated GIF -->
@@ -228,15 +228,30 @@
                 <p class="section_sub">Launches, campaigns and founder stories for tech startups. Tap any film to watch it.</p>
 
                 <div class="reel_wall">
-                    <button type="button" class="wall-tile wall-tile--feature" data-video="/assets/intro.mp4" data-title="showreel.mp4" aria-label="Play showreel fullscreen">
+                    <button type="button" class="wall-tile wall-tile--feature" data-video="/assets/intro.mp4" data-title="intro.mp4" aria-label="Play the showreel fullscreen">
                         <span class="wall-media"><video src="/assets/intro-loop.mp4" poster="/assets/intro-poster.jpg" muted loop playsinline preload="none"></video></span>
                         <span class="wall-cap"><b>Showreel</b><span>2026 · selected cuts</span></span>
                     </button>
 
-                    <div class="wall-tile wall-tile--tall wall-tile--empty">
-                        <span class="wall-media"><span class="wall-empty">vertical film</span></span>
-                        <span class="wall-cap"><b>Client name</b><span>year · type</span></span>
-                    </div>
+                    <button type="button" class="wall-tile" data-video="/assets/outcome.mp4" data-title="outcome.mp4" aria-label="Play the Outcome launch film fullscreen">
+                        <span class="wall-media"><video src="/assets/outcome-loop.mp4" poster="/assets/outcome-poster.jpg" muted loop playsinline preload="none"></video></span>
+                        <span class="wall-cap"><b>Outcome</b><span>2026 · launch film</span></span>
+                    </button>
+
+                    <button type="button" class="wall-tile" data-video="/assets/cresta.mp4" data-title="cresta.mp4" aria-label="Play the Cresta edit fullscreen">
+                        <span class="wall-media"><video src="/assets/cresta-loop.mp4" poster="/assets/cresta-poster.jpg" muted loop playsinline preload="none"></video></span>
+                        <span class="wall-cap"><b>Cresta</b><span>2026 · edit</span></span>
+                    </button>
+
+                    <button type="button" class="wall-tile wall-tile--tall" data-video="/assets/base.mp4" data-title="base.mp4" aria-label="Play the Base edit fullscreen">
+                        <span class="wall-media"><video src="/assets/base-loop.mp4" poster="/assets/base-poster.jpg" muted loop playsinline preload="none"></video></span>
+                        <span class="wall-cap"><b>Base</b><span>2025 · edit</span></span>
+                    </button>
+
+                    <button type="button" class="wall-tile wall-tile--tall" data-video="/assets/nibel.mp4" data-title="nibel.mp4" aria-label="Play the Nibel edit fullscreen">
+                        <span class="wall-media"><video src="/assets/nibel-loop.mp4" poster="/assets/nibel-poster.jpg" muted loop playsinline preload="none"></video></span>
+                        <span class="wall-cap"><b>Nibel</b><span>2025 · edit</span></span>
+                    </button>
 
                     <div class="wall-tile wall-tile--empty">
                         <span class="wall-media"><span class="wall-empty">film</span></span>

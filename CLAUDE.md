@@ -112,24 +112,59 @@ visible `To fill in:` block on the page with the exact question.
 Page order: hero → worked with → the films → campaigns → what i do → about → awards
 & press → contact.
 
-- **Hero** is a draggable desktop. Keep the portrait window, community photo,
-  ateh.mp4, nametag, kaomojis, colour wheel and the two folder icons. They like
-  these. Removed on purpose: the Port Harcourt photo, the duplicate clip and the
-  fake `cut_v4` timeline.
+- **Hero** is a draggable desktop. Keep ateh.mp4, the nametag, kaomojis, colour
+  wheel and the two folder icons. They like these. Removed on purpose: the Port
+  Harcourt photo, the duplicate clip and the fake `cut_v4` timeline.
+  **The two left-hand windows now play films, not photos** (Ateh, 25 Dec): the
+  top-left window is the Base edit (`hero-base.mp4`, was `portrait.jpg`) and the
+  bottom-left is the Outcome launch film (`hero-outcome.mp4`, was
+  `community.jpg`). Window titles always match what is inside them. Both loop
+  silent and **unmute on hover** — that is `data-hover-sound` in `index.html`
+  plus the handler in `script.js`, and the loop files must keep a real audio
+  track or there is nothing to unmute.
 - **"Worked with" slides.** It is a marquee and must stay one. Each logo set is
   repeated 5× per track so the strip is wider than the screen; two tracks make the
   loop seamless. Do not turn it into a static row.
-- **The films** is a wall of videos with no cards. Hover to play on desktop, play on
-  scroll on mobile, click for the fullscreen player. Four slots are still empty and
-  need Ateh's real films.
+- **The films** is a wall of videos with no cards. **Every film autoplays while it
+  is on screen**, on desktop as well as mobile (Ateh, 25 Dec); click for the
+  fullscreen player. Tiles keep `preload="none"`, so the loops are only fetched
+  once the wall is scrolled to — that is what keeps first load ~0.5 MB. The media
+  is `object-fit: contain`, never `cover`: a mix of 16:9 and 9:16 lives here and
+  cropping someone's framing to fill a cell is not acceptable.
+  **Layout, from Ateh's own drawing (25 Dec) — do not rearrange this:**
+  showreel stays top-left (2 cols x 2 rows); Outcome and Cresta stack beside it
+  in column 3; Base and Nibel, the two verticals, sit side by side underneath
+  (`--tall`, 3 rows each, which is about 9:16 at a third of the container);
+  three empty placeholders run down column 3 to keep the grid flush.
+  A rows-grouped-by-shape version was built and rejected. New landscape films
+  go into the column-3 placeholders; a new vertical starts a row with another
+  vertical, never alone beside landscape tiles.
+  **The layout is unsettled** (25 Dec): a flush 3-col grid letterboxed the
+  vertical films, and rows grouped by shape were rejected too. Ateh is drawing
+  what they want — do not invent a third version before that arrives.
+- **Cresta was made on spec**, per Ateh's own tweet ("I came across @cresta
+  while doing some research... So I edited a video, telling their story. My
+  pitch? To..."). Ateh settled on the caption `2026 · edit`
+  (25 Dec): the type names the craft, not a commission — keep it, and never
+  write copy anywhere calling Cresta a client or the film a brief.
+  It is also an edit over CX Foundation podcast footage, so the tile loop must
+  stay inside 64.0-68.8s, which is Ateh's own motion graphics.
+- **Film types, as Ateh names them (25 Dec):** Base, Nibel and Cresta are all
+  `edit` — not "short film", not "spec film", not "launch". Only Outcome is
+  `launch film`.
 - **Campaign cards** link to `/work/<slug>/`, never off-site. The card design takes
   short copy: a 2–4 word kicker, a short title, a one-line client name and one line
   of results. Longer copy breaks the row.
 - **Work with Ateh** buttons open a pre-written inquiry email, not an anchor.
+- **The sticky nav bar on mobile** carries only `selected work`, `ventures` and
+  `what i do` (Ateh, 25 Dec) — about, press and contact get `.nav-secondary`
+  and are hidden under 768px, since six links wrapped to three lines. The
+  button is absolutely positioned up on the logo's line; its `top`/`right` must
+  repeat `.navbar_inner`'s own 14px/28px padding or it sits on the screen edge.
 
 ## Page weight
 
-First load is ~0.7 MB and should stay there. The hero plays a short silent loop
+First load is ~0.5 MB and should stay under 0.7 MB. The hero plays a short silent loop
 (`intro-loop.mp4`) with a poster; the full `intro.mp4` only loads on click. Compress
 anything new with `ffmpeg` before committing it.
 

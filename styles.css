@@ -766,7 +766,9 @@ a { color: inherit; }
 }
 .wall-tile[data-video] { cursor: pointer; }
 .wall-tile--feature { grid-column: span 2; grid-row: span 2; }
-.wall-tile--tall { grid-row: span 2; }
+/* 3 rows + 2 gaps is about 9:16 at a third of the container, so a vertical
+   film fills its tile instead of shrinking into a letterboxed strip. */
+.wall-tile--tall { grid-row: span 3; }
 
 .wall-media {
     position: relative;
@@ -788,9 +790,15 @@ a { color: inherit; }
     display: block;
     width: 100%;
     height: 100%;
+    /* Each tile's cell is shaped to match the film it holds (see
+       .wall-tile--tall below), so cover fills the frame without throwing
+       any of the framing away. */
     object-fit: cover;
     pointer-events: none;
 }
+
+/* a hero window plays silent until you hover it, then you hear the film */
+.mw-screen video[data-hover-sound] { cursor: pointer; pointer-events: auto; }
 
 .wall-empty {
     display: flex;
@@ -1459,8 +1467,25 @@ a { color: inherit; }
 }
 
 @media (max-width: 767px) {
-    .navbar_inner { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .navbar_links { gap: 8px 16px; font-size: 14px; }
+    /* logo on its own line, then one tidy row of links: at 375px the three
+       links and the button fit across, which they never did with six. */
+    .navbar_inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .navbar_inner { position: relative; }
+    .navbar_links { gap: 14px; font-size: 14px; flex-wrap: nowrap; width: 100%; align-items: center; }
+    .navbar_links a:not(.btn) { white-space: nowrap; }
+    /* the three links need the whole width, so the button sits up on the
+       logo's line instead of being squeezed onto the end of them */
+    .btn-nav {
+        position: absolute;
+        top: 14px;
+        right: 28px;
+        white-space: nowrap;
+        padding: 7px 16px;
+        font-size: 13px;
+    }
+    /* about, press and contact are all reachable by scrolling; on a phone the
+       sticky bar is only worth the three that actually jump somewhere. */
+    .nav-secondary { display: none; }
     .btn-nav { padding: 8px 18px; font-size: 14px; }
 
     /* stacked mobile fallback for the desktop OS canvas */
@@ -1669,4 +1694,31 @@ a { color: inherit; }
 
 @media (max-width: 767px) {
     .section_about { padding: 44px 0 52px; }
+}
+
+/* --- a venture's own story film --- */
+
+.venture_film {
+    margin: 44px auto 0;
+    max-width: 900px;
+}
+
+.venture_film video {
+    display: block;
+    width: 100%;
+    background: #0e1116;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.venture_film figcaption {
+    margin-top: 12px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    color: var(--m);
+    text-align: center;
+}
+
+@media (max-width: 860px) {
+    .venture_film { margin-top: 32px; }
 }

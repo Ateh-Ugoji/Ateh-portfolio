@@ -265,10 +265,24 @@ document.addEventListener('DOMContentLoaded', () => {
             if (folderDialog && !folderDialog.hidden) closeFolderDialog();
         }
     });
-    // 7. Selected work video wall: play on hover (desktop) or while on screen (touch), open fullscreen on click
+    // 6b. Hero windows that carry sound: silent while they loop, audible on hover.
+    //     Browsers only allow autoplay while muted, so the film starts muted and
+    //     is unmuted on the hover itself, which counts as a user gesture.
+    document.querySelectorAll('video[data-hover-sound]').forEach((v) => {
+        const win = v.closest('.mw') || v;
+        win.addEventListener('mouseenter', () => {
+            v.muted = false;
+            v.volume = 1;
+            v.play().catch(() => {});
+        });
+        win.addEventListener('mouseleave', () => { v.muted = true; });
+    });
+
+    // 7. Selected work video wall: every film plays by itself while it is on screen,
+    //    and opens fullscreen on click. Tiles keep preload="none", so nothing is
+    //    fetched until the wall is actually scrolled to.
     const wallTiles = document.querySelectorAll('.wall-tile[data-video]');
-    const canHover = window.matchMedia('(hover: hover)').matches;
-    const inView = !canHover && 'IntersectionObserver' in window
+    const inView = 'IntersectionObserver' in window
         ? new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 const v = entry.target.querySelector('video');
@@ -276,16 +290,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (entry.isIntersecting) v.play().catch(() => {});
                 else v.pause();
             });
-        }, { threshold: 0.6 })
+        }, { threshold: 0.4 })
         : null;
 
     wallTiles.forEach((tile) => {
         const v = tile.querySelector('video');
-        if (v && canHover) {
-            tile.addEventListener('mouseenter', () => v.play().catch(() => {}));
-            tile.addEventListener('mouseleave', () => v.pause());
-        }
         if (inView) inView.observe(tile);
+        else if (v) v.play().catch(() => {});
         tile.addEventListener('click', () => {
             openVideoLightbox(tile.getAttribute('data-video'), tile.getAttribute('data-title') || 'film.mp4');
         });
