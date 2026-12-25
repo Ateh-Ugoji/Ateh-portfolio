@@ -129,8 +129,9 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   is on screen**, on desktop as well as mobile (Ateh, 25 Dec); click for the
   fullscreen player. Tiles keep `preload="none"`, so the loops are only fetched
   once the wall is scrolled to — that is what keeps first load ~0.5 MB. The media
-  is `object-fit: contain`, never `cover`: a mix of 16:9 and 9:16 lives here and
-  cropping someone's framing to fill a cell is not acceptable.
+  is **`object-fit: cover`**: `contain` was tried and Ateh rejected it, because it
+  shrank the vertical films into letterboxed strips. Verticals are given enough
+  rows instead (`--tall`, `grid-row: span 3`) that cover crops almost nothing.
   **Layout, from Ateh's own drawing (25 Dec) — do not rearrange this:**
   showreel stays top-left (2 cols x 2 rows); Outcome and Cresta stack beside it
   in column 3; Base and Nibel, the two verticals, sit side by side underneath
@@ -139,9 +140,8 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   A rows-grouped-by-shape version was built and rejected. New landscape films
   go into the column-3 placeholders; a new vertical starts a row with another
   vertical, never alone beside landscape tiles.
-  **The layout is unsettled** (25 Dec): a flush 3-col grid letterboxed the
-  vertical films, and rows grouped by shape were rejected too. Ateh is drawing
-  what they want — do not invent a third version before that arrives.
+  **The layout is settled** (25 Dec): Ateh drew it, this is what they drew, and
+  they approved it in those words. Do not redesign it.
 - **Cresta was made on spec**, per Ateh's own tweet ("I came across @cresta
   while doing some research... So I edited a video, telling their story. My
   pitch? To..."). Ateh settled on the caption `2026 · edit`
@@ -156,11 +156,22 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   short copy: a 2–4 word kicker, a short title, a one-line client name and one line
   of results. Longer copy breaks the row.
 - **Work with Ateh** buttons open a pre-written inquiry email, not an anchor.
+- **Quoted X posts** (`.xthread` on `/ventures/`) are **static cards, not X's
+  embed script** — that script is ~200 KB of third-party JS per page, ignores
+  the design system and tracks the reader. The text and the counts are real,
+  pulled with `escape9th/x-post-reader` (free fxtwitter mirror, no key); each
+  card links to the post. Its bundled CLI prints a `--cursor` hint but never
+  accepts the flag, so paging past the newest 50 needs a direct call to
+  `https://api.fxtwitter.com/2/profile/<handle>/media?count=50&cursor=...`.
+  Quote verbatim, mark any cut with an ellipsis, and never invent a post.
 - **The sticky nav bar on mobile** carries only `selected work`, `ventures` and
   `what i do` (Ateh, 25 Dec) — about, press and contact get `.nav-secondary`
   and are hidden under 768px, since six links wrapped to three lines. The
   button is absolutely positioned up on the logo's line; its `top`/`right` must
   repeat `.navbar_inner`'s own 14px/28px padding or it sits on the screen edge.
+  **The nav is copied into every page**, so `.nav-secondary` has to be added to
+  all five (`index`, `ventures`, and the three under `work/`) — tagging only
+  the home page left every other page overflowing at 375px.
 
 ## Page weight
 
@@ -173,6 +184,17 @@ anything new with `ffmpeg` before committing it.
 Set up from [openaeo](https://github.com/wespreadjam/openaeo): Person schema,
 canonical and absolute OG URLs on ateh.com, `robots.txt`, `sitemap.xml`, `llms.txt`.
 **Add every new page to `sitemap.xml` and `llms.txt`.**
+
+**The positioning, as Ateh set it (25 Dec):** "video creator and content
+strategist for tech startups" — content strategy belongs in it, not just video.
+Not a founder, not an agency, never web3 or crypto. **Port Harcourt must stay
+discoverable**: it is in the meta description, in the Person schema's `address`
+and `workLocation`, and called out in `llms.txt`, so a search for "video
+strategist Port Harcourt" can land here. `areaServed` is Worldwide — Ateh works
+with startups anywhere and must not read as Nigeria-only.
+**Never write that Ateh works *for* SenseiFi, Octant or StartupSouth.** The old
+home-page description did, which read as employment and made the Octant grant
+look like a client. Campaigns are *for* clients; Octant is a grant, always.
 
 Still to do: deploy, submit to Search Console and Bing, and make the Carrd, Notion,
 Karma HQ, X and LinkedIn bios match the startup-video line. The Notion About page
