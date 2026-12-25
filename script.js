@@ -176,7 +176,8 @@ document.addEventListener('DOMContentLoaded', () => {
             dialogTitle.textContent = 'selected work';
             dialogCaption.textContent = 'selected-work.app';
             dialogBody.innerHTML = `
-                <a class="dlg-item" href="#mywork"><span>Campaigns &amp; films</span><span>↓</span></a>
+                <a class="dlg-item" href="#mywork"><span>The films</span><span>↓</span></a>
+                <a class="dlg-item" href="#campaigns"><span>Campaigns &amp; results</span><span>↓</span></a>
                 <a class="dlg-item" href="#work"><span>Video edits + strategy</span><span>↓</span></a>
                 <a class="dlg-item" href="#press"><span>In the press</span><span>↓</span></a>
             `;
@@ -184,9 +185,9 @@ document.addEventListener('DOMContentLoaded', () => {
             dialogTitle.textContent = 'ventures';
             dialogCaption.textContent = 'ventures.app';
             dialogBody.innerHTML = `
-                <a class="dlg-item" href="ventures.html"><span>All ventures</span><span>→</span></a>
-                <a class="dlg-item" href="ventures.html#onscript"><span>Onscript</span><span>→</span></a>
-                <a class="dlg-item" href="ventures.html#cinematic-streak"><span>Cinematic Streak</span><span>→</span></a>
+                <a class="dlg-item" href="/ventures/"><span>All ventures</span><span>→</span></a>
+                <a class="dlg-item" href="/ventures/#onscript"><span>Onscript</span><span>→</span></a>
+                <a class="dlg-item" href="/ventures/#cinematic-streak"><span>Cinematic Streak</span><span>→</span></a>
                 <a class="dlg-item" href="#press"><span>Press &amp; writing</span><span>↓</span></a>
             `;
         }
@@ -248,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     openBtn && openBtn.addEventListener('click', () => {
-        const src = openBtn.getAttribute('data-src') || 'assets/intro.mp4';
+        const src = openBtn.getAttribute('data-src') || '/assets/intro.mp4';
         const title = openBtn.getAttribute('data-title') || 'showreel.mp4';
         openVideoLightbox(src, title);
     });
@@ -263,5 +264,41 @@ document.addEventListener('DOMContentLoaded', () => {
             if (modal && !modal.hidden) closeVideoLightbox();
             if (folderDialog && !folderDialog.hidden) closeFolderDialog();
         }
+    });
+    // 6b. Hero windows that carry sound: silent while they loop, audible on hover.
+    //     Browsers only allow autoplay while muted, so the film starts muted and
+    //     is unmuted on the hover itself, which counts as a user gesture.
+    document.querySelectorAll('video[data-hover-sound]').forEach((v) => {
+        const win = v.closest('.mw') || v;
+        win.addEventListener('mouseenter', () => {
+            v.muted = false;
+            v.volume = 1;
+            v.play().catch(() => {});
+        });
+        win.addEventListener('mouseleave', () => { v.muted = true; });
+    });
+
+    // 7. Selected work video wall: every film plays by itself while it is on screen,
+    //    and opens fullscreen on click. Tiles keep preload="none", so nothing is
+    //    fetched until the wall is actually scrolled to.
+    const wallTiles = document.querySelectorAll('.wall-tile[data-video]');
+    const inView = 'IntersectionObserver' in window
+        ? new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const v = entry.target.querySelector('video');
+                if (!v) return;
+                if (entry.isIntersecting) v.play().catch(() => {});
+                else v.pause();
+            });
+        }, { threshold: 0.4 })
+        : null;
+
+    wallTiles.forEach((tile) => {
+        const v = tile.querySelector('video');
+        if (inView) inView.observe(tile);
+        else if (v) v.play().catch(() => {});
+        tile.addEventListener('click', () => {
+            openVideoLightbox(tile.getAttribute('data-video'), tile.getAttribute('data-title') || 'film.mp4');
+        });
     });
 });

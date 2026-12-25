@@ -1,0 +1,6 @@
+# Every crawler may read the whole site, including AI search and answer engines
+# (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Google-Extended, Bingbot, ...).
+User-agent: *
+Allow: /
+
+Sitemap: https://ateh.com/sitemap.xml
