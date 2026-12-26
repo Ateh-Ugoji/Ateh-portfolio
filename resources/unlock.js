@@ -45,6 +45,11 @@
     const BUNDLE = '';
     const KEY = 'atehResources';
     const LAST = 4;
+    // Bump when the steps change. Saved progress from an older shape is
+    // dropped rather than resumed: a three-step visit used to restore straight
+    // onto the unlocked step of the four-step flow, so the reader arrived at
+    // "you're in" having done nothing.
+    const VERSION = 2;
 
     const $ = (id) => document.getElementById(id);
     const steps = [$('step1'), $('step2'), $('step3'), $('step4')];
@@ -53,7 +58,11 @@
     const dots = Array.from(document.querySelectorAll('.res_dots i'));
     let state = {};
     try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } };
+    if (state.v !== VERSION) { state = { v: VERSION }; }
+    const save = () => {
+        state.v = VERSION;
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
+    };
 
     /* --- the one download ------------------------------------------------ */
     // Shown only on the last step, and only when BUNDLE actually points
@@ -62,12 +71,17 @@
     const setUnlocked = (on) => {
         const btn = $('bundle');
         const pending = $('bundlePending');
+        const byMail = $('bundleByMail');
         const ready = BUNDLE.trim() !== '';
         if (btn) {
             if (ready) btn.href = BUNDLE;
             btn.hidden = !(on && ready);
         }
         if (pending) pending.hidden = !(on && !ready);
+        // Only promise an inbox delivery to someone who actually left an
+        // address. Saying "your email is in" to a reader who skipped the step
+        // is simply false, and they notice.
+        if (byMail) byMail.hidden = !(on && !ready && !!state.email);
     };
 
     /* --- step switching -------------------------------------------------- */
@@ -254,6 +268,26 @@
     });
 
     $('skip3').addEventListener('click', () => { state.skipped = true; save(); show(LAST, true); });
+
+    const restart = $('restart');
+    if (restart) {
+        restart.addEventListener('click', () => {
+            try { localStorage.removeItem(KEY); } catch (e) { /* private mode */ }
+            state = { v: VERSION };
+            postField.value = '';
+            emailField.value = '';
+            msg1.textContent = ''; msg1.className = 'res_msg';
+            msg3.textContent = ''; msg3.className = 'res_msg';
+            followed.checked = false;
+            followed.disabled = true;
+            tickWrap.classList.add('res_tick-off');
+            tickWrap.classList.remove('res_tick-on');
+            $('next2').disabled = true;
+            hint1.textContent = 'Tap follow first, then come back here.';
+            leftAt = 0;
+            show(1, true);
+        });
+    }
 
     document.querySelectorAll('[data-step]').forEach((b) => {
         b.addEventListener('click', () => show(Number(b.dataset.step), true));

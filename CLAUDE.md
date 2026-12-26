@@ -225,6 +225,16 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   reloaded to the top, which Ateh reported as being stuck in a loop. Two
   components (`.play-tracker`, `.lb-veil`) already carried their own patch for
   the same bug, which is the tell that it bites repeatedly.
+  **Saved progress is versioned** (`VERSION` in `resources/unlock.js`, key
+  `atehResources`). Bump it whenever the steps change: a visitor carrying
+  three-step state restored straight onto the four-step flow's unlocked screen,
+  so Ateh opened the page and was told "you're in — your email is in" having
+  entered nothing. A version mismatch drops the old state and starts at step 1.
+  **Never tell a reader they did something they did not do.** The inbox line
+  is a separate element shown only when `state.email` exists, because the step
+  can be skipped. Step 4 also carries **Start over**, which clears the state.
+  **The four steps stay four** (Ateh, 26 Dec): the flow ends on
+  "step 4 of 4 · unlocked", not on a single merged "you're in" screen.
   **Test by pixels, not by the property.** The bug survived a test that
   checked `el.hidden`, which was `true` the whole time. Use
   `getBoundingClientRect()` and assert nothing with an empty `href` renders.
