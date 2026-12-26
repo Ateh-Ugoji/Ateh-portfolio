@@ -36,6 +36,13 @@
     // confirmed, so the address is not sitting in public HTML.
     const ENDPOINT = 'https://formsubmit.co/ajax/' + MAILTO;
     const HANDLE = 'AtehOfficial';
+    // ONE link for everything -- a Drive folder or a single zip holding all
+    // three packs. Ateh asked for one link, not three buttons: three downloads
+    // meant three places to dead-end, and before the files existed every one
+    // of them sent the reader somewhere with nothing in it.
+    // While this is empty NO button is shown at all. Never render a download
+    // control that has nowhere to go; that is the loop this replaced.
+    const BUNDLE = '';
     const KEY = 'atehResources';
     const LAST = 4;
 
@@ -48,17 +55,19 @@
     try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } };
 
-    /* --- unlocking the pack buttons ------------------------------------- */
-    // A pack only shows a download button once its href points at a real file.
-    // Until Ateh uploads one, say so plainly rather than offer a dead button.
-    const setPacksUnlocked = (on) => {
-        document.querySelectorAll('[data-locked]').forEach((el) => { el.hidden = on; });
-        document.querySelectorAll('[data-dl]').forEach((el) => {
-            const ready = (el.getAttribute('href') || '').trim() !== '';
-            el.hidden = !(on && ready);
-            const pending = el.parentElement.querySelector('[data-pending]');
-            if (pending) pending.hidden = !(on && !ready);
-        });
+    /* --- the one download ------------------------------------------------ */
+    // Shown only on the last step, and only when BUNDLE actually points
+    // somewhere. With no link there is no button -- just a line saying what
+    // happens next, so the reader is never sent to an empty section.
+    const setUnlocked = (on) => {
+        const btn = $('bundle');
+        const pending = $('bundlePending');
+        const ready = BUNDLE.trim() !== '';
+        if (btn) {
+            if (ready) btn.href = BUNDLE;
+            btn.hidden = !(on && ready);
+        }
+        if (pending) pending.hidden = !(on && !ready);
     };
 
     /* --- step switching -------------------------------------------------- */
@@ -70,7 +79,7 @@
         });
         state.step = n;
         save();
-        setPacksUnlocked(n === LAST);
+        setUnlocked(n === LAST);
         if (scroll) {
             const top = document.querySelector('.res_gate').getBoundingClientRect().top;
             window.scrollBy({ top: top - 90, behavior: 'smooth' });

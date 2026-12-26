@@ -1985,3 +1985,13 @@ a { color: inherit; }
 /* Honeypot: off-screen rather than display:none, since some bots skip hidden
    fields but not positioned ones. Never give it a visible label path. */
 .res_honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+/* the "files are coming" line on the last step, and the single intake block */
+.res_pending { margin-bottom: 0; }
+.res_intake { margin-top: 28px; line-height: 1.7; }
+
+/* The hidden attribute must win. The UA sets [hidden]{display:none} at low
+   specificity, so any class that sets display -- .btn is inline-flex -- beats
+   it and the element stays on screen. That shipped once: three "Download the
+   pack" buttons with an empty href were visible, and clicking one reloaded
+   the page back to the top, which read as a loop. */
+[hidden] { display: none !important; }

@@ -210,9 +210,24 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   off-screen) stands in; a filled honeypot is shown success and never reaches
   the network. A failed POST still lets the visitor through: they did their
   part, so never hold the files hostage to a network error.
-  **A pack only shows a download button when its `href` points at a real file**
-  (`data-dl` / `data-pending` in `resources/unlock.js`). Until Ateh uploads
-  one, the card says so. Never ship a download button that goes nowhere.
+  **It is ONE link for everything** (Ateh, 26 Dec) — `BUNDLE` in
+  `resources/unlock.js`, a Drive folder or one zip. It was three per-pack
+  buttons and that was wrong twice over: three downloads meant three places to
+  dead-end, and the packs section below became a trip to nowhere. The three
+  cards under "what's inside" now describe the parts and carry no buttons.
+  **While `BUNDLE` is empty no button is rendered at all** — just a line saying
+  the files are coming. Never render a download control with nowhere to go.
+  **`[hidden]` must be forced with `!important`** (`styles.css`, end of file).
+  The UA rule `[hidden] { display: none }` has almost no specificity, so any
+  class that sets `display` — `.btn` is `inline-flex` — overrides it and the
+  element stays on screen. That shipped: three "Download the pack" buttons
+  with an empty `href` were visible on the live page, and clicking one
+  reloaded to the top, which Ateh reported as being stuck in a loop. Two
+  components (`.play-tracker`, `.lb-veil`) already carried their own patch for
+  the same bug, which is the tell that it bites repeatedly.
+  **Test by pixels, not by the property.** The bug survived a test that
+  checked `el.hidden`, which was `true` the whole time. Use
+  `getBoundingClientRect()` and assert nothing with an empty `href` renders.
   The three packs — sound effects, typography, and Edit with Claude — are Ateh's own
   words; the files do not exist yet, so each card carries a `To fill in:` block
   with the exact question. **The typography pack needs a licence check before
