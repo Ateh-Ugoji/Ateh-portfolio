@@ -1536,6 +1536,88 @@ Ateh at all.
 - **Revoke the Protection Bypass for Automation secret** on
   `prj_4dDZH0M6nUbxQ1GpW59j6UjVaksR`. Added during the 26 Dec debugging, never removed.
 
+## 3q. The first automatic deploy — 30 Dec. It fired. I could not see it.
+
+PR #4 merged at 12:13. **52 seconds later Vercel had a new Production deployment**,
+`ateh-portfolio-45k3jrunv-ateh.vercel.app`, status Ready, 6s build, target production.
+The two branch pushes also produced Preview deployments. **The Git connection works and
+merging to `main` now deploys. That was the thing being tested and it is proven.**
+
+### What I could not do, and why it is not a Vercel fault
+
+I could not fetch the deployed site to check the HTML. Every request returned `000`.
+The diagnosis, step by step:
+
+| Test | Result |
+|---|---|
+| `curl https://vercel.com`, `https://example.com` | **200** — general egress is fine |
+| `curl` the deployment URL | **000** |
+| `dig` the deployment host | resolves: `216.198.79.195`, `64.29.17.195` |
+| TCP 443 to those IPs | **open** |
+| TLS handshake | **hangs after Client hello**, no Server hello |
+| Same hang with SNI `atehofficial.com` and `example.org` on those IPs | **yes** |
+| Same hang on `216.198.79.1` and `76.76.21.21` | **yes** |
+
+So it is not SNI-based, not `*.vercel.app`-specific, and not Vercel: **this sandbox's
+egress completes TCP but not TLS to Vercel's edge IPs.** A browser on the user's own
+machine is not subject to it.
+
+**This says nothing about Ateh's network**, and must not be confused with the 26 Dec
+finding, which came from Ateh's real Chrome and is the reliable one: there,
+`ateh-portfolio.vercel.app` *and* unrelated `shadcn-ui.vercel.app` both failed while
+`nextjs.org`, `*.pages.dev` and Netlify loaded.
+
+### So the state is honest but incomplete
+
+- **Confirmed:** the merge triggered a production build, from the merged commit, and
+  Vercel reports it Ready.
+- **Not confirmed by me:** that the served HTML carries today's work. No tool available
+  here can reach it, and the deployment file-tree API returns `File tree not found`
+  for this project.
+- **Ateh cannot confirm it either**, because `*.vercel.app` is unreachable from their
+  network.
+
+**Which makes buying `atehofficial.com` the next real step, not a nicety.** It is the
+only way either of us sees the site. $11.90/yr, Ateh's own purchase.
+
+## 3r. The site is live, and the canonicals now say so — 30 Dec
+
+**`ateh-portfolio.vercel.app` is serving today's work.** Vercel's alias table is the
+proof:
+
+```
+ateh-portfolio-45k3jrunv-ateh.vercel.app -> ateh-portfolio.vercel.app
+ateh-portfolio-45k3jrunv-ateh.vercel.app -> ateh-portfolio-ateh.vercel.app
+ateh-portfolio-45k3jrunv-ateh.vercel.app -> ateh-portfolio-git-main-ateh.vercel.app
+```
+
+`45k3jrunv` is the deployment the PR #4 merge produced. The production alias points at
+it, so the CTNG page, `/speaking/`, the repositioning and the corrected numbers are
+all public right now.
+
+Ateh: *"we will be deploying on the vercel for now, the .vercel app."* So **all 89
+URL references moved from `atehofficial.com` to `https://ateh-portfolio.vercel.app`** —
+canonicals, `og:url`, `sitemap.xml`, the `robots.txt` Sitemap line, `llms.txt` and the
+Person schema. A canonical has to name where the page actually lives; aimed at an
+unregistered domain it would have told every crawler the real page was somewhere that
+does not exist, which is worse than having no canonical at all.
+
+**This is one find-and-replace to undo.** The day `atehofficial.com` is bought, swap
+`https://ateh-portfolio.vercel.app` for `https://atehofficial.com` and the whole site
+moves over.
+
+### Neither of us can load it, and that is still true
+
+The in-app browser timed out on `https://ateh-portfolio.vercel.app` just as the shell
+did. Combined with §3q, that is two independent clients here that complete TCP to
+Vercel's edge and then hang on TLS — and Ateh's own Chrome could not reach
+`*.vercel.app` on 26 Dec either. **So the site is live and verified live by Vercel's
+control plane, but nobody in this conversation has actually looked at it.** Anyone on
+a different network can.
+
+**Search Console and Bing can be submitted now**, since the URL is no longer about to
+change. That is the next AEO step and it is no longer blocked on a purchase.
+
 ## 3g. Built 26 Dec, third pass
 
 - [x] **The stat band is the site's own card.** It was a bespoke tile and Ateh
