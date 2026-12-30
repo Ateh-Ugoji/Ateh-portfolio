@@ -1,7 +1,7 @@
 # Ateh-portfolio — read this before changing anything
 
 Personal portfolio for **Ateh Ugoji**. Plain HTML, CSS and vanilla JS. No build step,
-no dependencies, no framework. Deployed (eventually) to **ateh.com**.
+no dependencies, no framework. Deployed (eventually) to **atehofficial.com**.
 
 Run it: `python3 -m http.server 4174 --bind 127.0.0.1`
 
@@ -340,6 +340,18 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   follows the number. Changed in the home card pill, the case study's stat row and
   `llms.txt`. The old 12 came from earlier research and was never sourced.
 
+- **Vercel deploys from `main`, since 30 Dec.** `vercel git connect` linked
+  `Ateh-Ugoji/Ateh-portfolio`; production branch is `main`. Before that the repo
+  was **not connected** and every deploy was manual, which is why production sat
+  four days stale while work piled up on `main`. Project
+  `prj_4dDZH0M6nUbxQ1GpW59j6UjVaksR`, scope `team_wM7KrhrNlogku66nsNbfTcEq`.
+- **The domain is `atehofficial.com`** (Ateh, 30 Dec; `ateh.com` was a mistake).
+  **It is not registered yet** — no NS, no A record, and Vercel offers it at
+  $11.90/yr. Until Ateh buys it, every canonical on the site points at a domain
+  that does not resolve. That is actively harmful once the site is public on a
+  `.vercel.app` URL: it tells a crawler the real page is somewhere that does not
+  exist. **Buying it is Ateh's to do — never buy a domain for them.**
+
 ## Page weight
 
 First load is ~0.5 MB and should stay under 0.7 MB. The hero plays a short silent loop
@@ -349,7 +361,7 @@ anything new with `ffmpeg` before committing it.
 ## AEO
 
 Set up from [openaeo](https://github.com/wespreadjam/openaeo): Person schema,
-canonical and absolute OG URLs on ateh.com, `robots.txt`, `sitemap.xml`, `llms.txt`.
+canonical and absolute OG URLs on atehofficial.com, `robots.txt`, `sitemap.xml`, `llms.txt`.
 **Add every new page to `sitemap.xml` and `llms.txt`.**
 
 **The positioning, as Ateh set it (25 Dec):** "video creator and content

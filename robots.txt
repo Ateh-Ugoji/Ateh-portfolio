@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ateh.com/sitemap.xml
+Sitemap: https://atehofficial.com/sitemap.xml
