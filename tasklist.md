@@ -1464,6 +1464,77 @@ with something concrete, the better version is not a page at all — it is one l
 the about section and an entry in `llms.txt`, which costs nothing and still gets the
 presidency in front of an answer engine.
 
+## 3p. Vercel, debugged — 30 Dec. Four findings, one of them the whole problem.
+
+Ateh asked: *"can't you push the update and it moves to Vercel automatically?"*
+**No. It never has.**
+
+### 1. The GitHub repo is not connected to Vercel
+
+`vercel project inspect ateh-portfolio` says, in plain text: **`Git Repository: Not
+connected`**. Every deployment so far was run by hand from this machine. Pushing to
+`main` does nothing at all.
+
+### 2. So the live site is four days stale
+
+| Age | Deployment | |
+|---|---|---|
+| **4d** | `ateh-portfolio-a8utaiea2-ateh.vercel.app` | **Production (Current)** |
+| 5d | five earlier ones | |
+
+Everything since 26 Dec is **not live**: `/work/ctng/`, `/speaking/`, the repositioning,
+the mobile stack, the corrected numbers, the structured data. All of today's PR is
+sitting on `main` and reaching nobody.
+
+### 3. There is no custom domain on the account
+
+`vercel domains ls` returns **0 domains**. Not `ateh.com`, not anything.
+
+### 4. atehofficial.com is not registered — by Ateh or by anybody
+
+Ateh corrected the domain on 30 Dec: it is **atehofficial.com**, and `ateh.com` was a
+mistake. All 93 references across 13 files are changed.
+
+But: `dig` returns no NS and no A record, and Vercel says **"The domain
+atehofficial.com is available"** at **$11.90/year**. So it is not a domain Ateh owns
+and needs to point — **it does not exist yet and has to be bought.**
+
+### Why this matters more than it looks
+
+Every page now carries `<link rel="canonical" href="https://atehofficial.com/...">`,
+and `robots.txt` points at `https://atehofficial.com/sitemap.xml`. A canonical tag
+aimed at a domain that does not resolve tells a crawler *"the real version of this page
+lives over there"* — and there is nothing there. **If the site goes live on a
+`.vercel.app` URL while the canonicals point at an unregistered domain, the AEO work
+does not just fail to help, it actively suppresses the live copy.** The domain has to
+exist before, or at the same time as, the site goes public.
+
+### The order this has to happen in
+
+1. **Ateh buys atehofficial.com** — $11.90/yr, and it must be Ateh who does it; this
+   is their money and their account. Buying it through Vercel is simplest because DNS
+   is then automatic, but any registrar works.
+2. **Connect the GitHub repo to Vercel**, so `main` deploys on push and this stops
+   being a manual step nobody remembers. Needs Ateh's go-ahead — it changes their
+   project settings.
+3. **Add the domain to the project** and let it issue the certificate.
+4. **Then** submit to Search Console and Bing. Not before: there is no point indexing
+   a URL that is about to change.
+
+### The old unreachability was the network, and the domain fixes it
+
+Proved 26 Dec: `ateh-portfolio.vercel.app` **and** unrelated `shadcn-ui.vercel.app`
+both failed from Ateh's Chrome, while `nextjs.org`, `*.pages.dev` and Netlify loaded
+fine. All of `*.vercel.app` is blocked on their network. **Vercel's custom-domain IPs
+`76.76.21.21` and `216.198.79.1` answered from that same network (308).** So a custom
+domain does not just look better — it is the thing that makes the site reachable for
+Ateh at all.
+
+### Still open
+
+- **Revoke the Protection Bypass for Automation secret** on
+  `prj_4dDZH0M6nUbxQ1GpW59j6UjVaksR`. Added during the 26 Dec debugging, never removed.
+
 ## 3g. Built 26 Dec, third pass
 
 - [x] **The stat band is the site's own card.** It was a bespoke tile and Ateh
@@ -1619,8 +1690,8 @@ The page is live and correct. It cannot deliver anything until the files exist.
       their Chrome while `vercel.com` loads. The site serves fine to everyone
       else; verified by an off-network fetch returning HTTP 200 and the right
       page.
-- [ ] `[?]` **`ateh.com` is on hold.** Ateh, 26 Dec: *"right now we cannot do
-      ateh.com. We cannot point it yet. So just hold off on it. We will let you
+- [ ] `[?]` **`atehofficial.com` is on hold.** Ateh, 26 Dec: *"right now we cannot do
+      atehofficial.com. We cannot point it yet. So just hold off on it. We will let you
       know when."* Not touching DNS.
 - [ ] Open, not started: a mirror Ateh can actually open from their own
       network. GitHub Pages and Cloudflare Pages both load for them; note that

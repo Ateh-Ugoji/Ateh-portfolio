@@ -1,7 +1,7 @@
 # Ateh-portfolio — read this before changing anything
 
 Personal portfolio for **Ateh Ugoji**. Plain HTML, CSS and vanilla JS. No build step,
-no dependencies, no framework. Deployed (eventually) to **ateh.com**.
+no dependencies, no framework. Deployed (eventually) to **atehofficial.com**.
 
 Run it: `python3 -m http.server 4174 --bind 127.0.0.1`
 
@@ -349,7 +349,7 @@ anything new with `ffmpeg` before committing it.
 ## AEO
 
 Set up from [openaeo](https://github.com/wespreadjam/openaeo): Person schema,
-canonical and absolute OG URLs on ateh.com, `robots.txt`, `sitemap.xml`, `llms.txt`.
+canonical and absolute OG URLs on atehofficial.com, `robots.txt`, `sitemap.xml`, `llms.txt`.
 **Add every new page to `sitemap.xml` and `llms.txt`.**
 
 **The positioning, as Ateh set it (25 Dec):** "video creator and content
