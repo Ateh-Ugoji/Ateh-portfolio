@@ -1580,6 +1580,44 @@ finding, which came from Ateh's real Chrome and is the reliable one: there,
 **Which makes buying `atehofficial.com` the next real step, not a nicety.** It is the
 only way either of us sees the site. $11.90/yr, Ateh's own purchase.
 
+## 3r. The site is live, and the canonicals now say so — 30 Dec
+
+**`ateh-portfolio.vercel.app` is serving today's work.** Vercel's alias table is the
+proof:
+
+```
+ateh-portfolio-45k3jrunv-ateh.vercel.app -> ateh-portfolio.vercel.app
+ateh-portfolio-45k3jrunv-ateh.vercel.app -> ateh-portfolio-ateh.vercel.app
+ateh-portfolio-45k3jrunv-ateh.vercel.app -> ateh-portfolio-git-main-ateh.vercel.app
+```
+
+`45k3jrunv` is the deployment the PR #4 merge produced. The production alias points at
+it, so the CTNG page, `/speaking/`, the repositioning and the corrected numbers are
+all public right now.
+
+Ateh: *"we will be deploying on the vercel for now, the .vercel app."* So **all 89
+URL references moved from `atehofficial.com` to `https://ateh-portfolio.vercel.app`** —
+canonicals, `og:url`, `sitemap.xml`, the `robots.txt` Sitemap line, `llms.txt` and the
+Person schema. A canonical has to name where the page actually lives; aimed at an
+unregistered domain it would have told every crawler the real page was somewhere that
+does not exist, which is worse than having no canonical at all.
+
+**This is one find-and-replace to undo.** The day `atehofficial.com` is bought, swap
+`https://ateh-portfolio.vercel.app` for `https://atehofficial.com` and the whole site
+moves over.
+
+### Neither of us can load it, and that is still true
+
+The in-app browser timed out on `https://ateh-portfolio.vercel.app` just as the shell
+did. Combined with §3q, that is two independent clients here that complete TCP to
+Vercel's edge and then hang on TLS — and Ateh's own Chrome could not reach
+`*.vercel.app` on 26 Dec either. **So the site is live and verified live by Vercel's
+control plane, but nobody in this conversation has actually looked at it.** Anyone on
+a different network can.
+
+**Search Console and Bing can be submitted now**, since the URL is no longer about to
+change. That is the next AEO step and it is no longer blocked on a purchase.
+
 ## 3g. Built 26 Dec, third pass
 
 - [x] **The stat band is the site's own card.** It was a bespoke tile and Ateh

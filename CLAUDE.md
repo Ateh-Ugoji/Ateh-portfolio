@@ -345,12 +345,18 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   was **not connected** and every deploy was manual, which is why production sat
   four days stale while work piled up on `main`. Project
   `prj_4dDZH0M6nUbxQ1GpW59j6UjVaksR`, scope `team_wM7KrhrNlogku66nsNbfTcEq`.
-- **The domain is `atehofficial.com`** (Ateh, 30 Dec; `ateh.com` was a mistake).
-  **It is not registered yet** — no NS, no A record, and Vercel offers it at
-  $11.90/yr. Until Ateh buys it, every canonical on the site points at a domain
-  that does not resolve. That is actively harmful once the site is public on a
-  `.vercel.app` URL: it tells a crawler the real page is somewhere that does not
-  exist. **Buying it is Ateh's to do — never buy a domain for them.**
+- **The live site is `https://ateh-portfolio.vercel.app`** (Ateh, 30 Dec: *"we
+  will be deploying on the vercel for now, the .vercel app"*). Every canonical,
+  `og:url`, `sitemap.xml` entry, the `robots.txt` Sitemap line and the Person
+  schema name that URL, because **a canonical must name where the page actually
+  lives**. They briefly pointed at `atehofficial.com`, which is **not registered**
+  — no NS, no A record, Vercel offers it at $11.90/yr — and a canonical aimed at a
+  domain that does not resolve is worse than none: it tells a crawler the real
+  page is somewhere that does not exist.
+  **The future domain is `atehofficial.com`** (`ateh.com` was Ateh's mistake). The
+  day Ateh buys it, one find-and-replace of `https://ateh-portfolio.vercel.app`
+  flips the whole site over. **Buying it is Ateh's to do — never buy a domain for
+  them.**
 
 ## Page weight
 
