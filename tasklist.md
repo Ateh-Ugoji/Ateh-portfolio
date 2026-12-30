@@ -1618,6 +1618,36 @@ a different network can.
 **Search Console and Bing can be submitted now**, since the URL is no longer about to
 change. That is the next AEO step and it is no longer blocked on a purchase.
 
+## 3s. Search Console and Bing — written up 30 Dec, waiting on Ateh
+
+Steps are in `SEARCH-CONSOLE.md` (gitignored from deploys). Two findings shaped it:
+
+**Use a URL-prefix property, not a Domain property.** A Domain property verifies by DNS
+record and Ateh does not own `vercel.app`, so that route is closed until
+`atehofficial.com` is bought. `https://ateh-portfolio.vercel.app` as a URL prefix works;
+Google treats each subdomain as its own site.
+
+**Use the meta tag, not the HTML file.** `vercel.json` sets `cleanUrls: true` and
+`trailingSlash: true`. A request for `/google<token>.html` is very likely redirected —
+`cleanUrls` strips `.html`, `trailingSlash` adds `/` — so Google would ask for one URL
+and be sent to another, and verification wants the file at the exact URL. The meta tag
+in `index.html`'s head avoids it. Same reasoning rules out Bing's XML file.
+
+**The one check that matters: URL Inspection.** Vercel serves `X-Robots-Tag: noindex`
+on preview deployments *and on superseded production deployments*. The current alias
+should be clean, but **nobody here can load the site to read the headers** — shell,
+in-app browser and the Chrome extension are all blocked from `*.vercel.app` (§3q, §3r).
+URL Inspection is the only tool that will say. If it reports "Excluded by 'noindex'",
+the fix is a header rule in `vercel.json` and nothing should be submitted before that.
+
+**Waiting on Ateh:** the `google-site-verification` token from the HTML tag option.
+Then it is a one-line edit, a merge, and they press Verify.
+
+**Said plainly in the doc:** indexing takes days to weeks, is not guaranteed, and the
+thing that actually moves it is links from pages Google already crawls often — the X
+profile, Notion, the Carrd, client and event pages. One such link beats everything in
+the document.
+
 ## 3g. Built 26 Dec, third pass
 
 - [x] **The stat band is the site's own card.** It was a bespoke tile and Ateh
