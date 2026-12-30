@@ -1514,9 +1514,10 @@ exist before, or at the same time as, the site goes public.
 1. **Ateh buys atehofficial.com** — $11.90/yr, and it must be Ateh who does it; this
    is their money and their account. Buying it through Vercel is simplest because DNS
    is then automatic, but any registrar works.
-2. **Connect the GitHub repo to Vercel**, so `main` deploys on push and this stops
-   being a manual step nobody remembers. Needs Ateh's go-ahead — it changes their
-   project settings.
+2. ~~**Connect the GitHub repo to Vercel**~~ **DONE, 30 Dec** (Ateh: *"Connect it"*).
+   `vercel git connect` → `Git Repository: Ateh-Ugoji/Ateh-portfolio (GitHub)`,
+   `Production Branch: main`. Connecting did not itself fire a build — production is
+   still the 26 Dec deployment. **The next push to `main` is what deploys.**
 3. **Add the domain to the project** and let it issue the certificate.
 4. **Then** submit to Search Console and Bing. Not before: there is no point indexing
    a URL that is about to change.
