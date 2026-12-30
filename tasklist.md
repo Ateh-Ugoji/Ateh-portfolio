@@ -1648,6 +1648,69 @@ thing that actually moves it is links from pages Google already crawls often —
 profile, Notion, the Carrd, client and event pages. One such link beats everything in
 the document.
 
+## 3t. Lumi, read end to end — 30 Dec. The portfolio is its proof list.
+
+Ateh asked for a `LUMI.md`: everything about Lumi, and where this work meets it. Written as
+`LUMI.md` (in `.vercelignore`), from a full read of `~/gemini/Lumi-agent/`: `AGENT.md`,
+`README.md`, `lumi/AGENTS.md`, all of `lumi/docs/audit-2026-12/` including `clicky/` (Ateh's own
+playbook), `apps/outreach/` and `lumi_ai/outreach/`.
+
+### The finding
+
+**`customer_cards.proof` is `[{claim, url}]`. A case study is a claim and a URL. They are the same
+shape, and the column is empty.**
+
+`lumi_ai/outreach/draft.py` enforces it in code, not in a prompt:
+- every sentence about Ateh must be backed by a numbered proof item, or the draft fails with
+  *"This about you is not on your proof list"*
+- every link must be a proof URL
+- `invented_numbers` rejects any figure not found in a source that was actually read
+- the draft prompt: *"When our_proof is empty say nothing about our work, experience or clients."*
+
+So Lumi can find a funded startup, read the founder, reason about the need and draft a message —
+and that message may not mention one thing Ateh has made. **Lumi's audit scores it
+`⬜ Your proof list — Empty`.**
+
+### Three things that were not true a week ago, and now are
+
+1. **The URLs resolve.** Live since the 30 Dec auto-deploy (§3q, §3r).
+2. **The numbers survive the check.** `invented_numbers` compares a figure against *the source* —
+   and the portfolio is the source. The two figures that were never counted, "6K+ pre-event views"
+   and "100+ registrations", are gone (§3k). A draft quoting them would have passed and still been
+   false.
+3. **The claims are campaign claims.** Ateh's standing rule, *"all the views is for the company
+   I've worked for, and not my reach"*, is exactly what a proof list is for.
+
+Verified 30 Dec against the pages: senseifi 100K+/22K/200+, ctng 217,144/10/7 days, startupsouth
+3/10+/50+, octant 27/50+/60+, speaking 8/30+.
+
+### What Lumi itself says was blocking, and is now done
+
+`05-first-outreach-batch.md`, "Before you send", line 1: *"**Your portfolio works.** Clicky found
+empty film tiles and case studies on 21 December. Everyone here will look."* And `04`: *"Finish the
+portfolio... Every prospect will look there first."* That was 21 December. The wall is full, the
+case studies are written, the numbers are dated, the site is live.
+
+### Left open, and they are Ateh's
+
+- **The three videos they are proudest of.** Unchanged since 21 Dec, and the proof list stays empty
+  without them. Smaller now the site is live.
+- **The "VC firm" claim.** Five drafted messages say *"led storytelling at a Nigerian VC firm"*.
+  True, and it is the OffChart NXT work — but `/work/startupsouth/` never uses those words, and
+  Lumi checks the claim text. Either the claim is reworded to match the page or the page gets a
+  line that matches the claim. **Ateh's call.**
+- **`Ateh_Startup_Outreach_System.md` uses "his" throughout.** Any message drafted from it needs
+  reading for that first.
+- **Per-film permalinks.** Five drafts carry a `[video]` gap wanting one link to one film. The wall
+  is a grid with a fullscreen player, not eight pages. Real work, not done.
+- **The FAQ.** The gap an answer engine feels is the same gap a founder feels after clicking a cold
+  DM: what it costs, how long, what happens first.
+
+### What I do not do
+
+Run Lumi, enter anyone into it, draft a message to a real person, or add a claim to the site
+because a message needs it. The claim comes first and the page proves it.
+
 ## 3g. Built 26 Dec, third pass
 
 - [x] **The stat band is the site's own card.** It was a bespoke tile and Ateh
