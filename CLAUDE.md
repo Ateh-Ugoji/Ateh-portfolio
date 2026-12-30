@@ -346,6 +346,14 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   was **not connected** and every deploy was manual, which is why production sat
   four days stale while work piled up on `main`. Project
   `prj_4dDZH0M6nUbxQ1GpW59j6UjVaksR`, scope `team_wM7KrhrNlogku66nsNbfTcEq`.
+- **After every squash merge, realign the branch:** `git fetch origin && git reset
+  --hard origin/main && git push --force-with-lease origin portfolio-refresh`.
+  PRs here are squash-merged, so `main` gets the same content under a *new*
+  commit while `portfolio-refresh` keeps the originals. The branch then looks
+  diverged and the next PR opens with a dozen add/add conflicts in files nobody
+  touched. That happened twice on 30 Dec. If it does happen, check with
+  `git diff portfolio-refresh origin/main --stat` that `main` holds nothing the
+  branch lacks, then resolve every conflict with `--ours`.
 - **The live site is `https://ateh-portfolio.vercel.app`** (Ateh, 30 Dec: *"we
   will be deploying on the vercel for now, the .vercel app"*). Every canonical,
   `og:url`, `sitemap.xml` entry, the `robots.txt` Sitemap line and the Person
