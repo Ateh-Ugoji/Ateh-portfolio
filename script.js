@@ -236,6 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
         frame.appendChild(vid);
 
         modal.hidden = false;
+        vid.play().catch(() => {});
         document.body.style.overflow = 'hidden';
         closeBtn && closeBtn.focus();
     }
@@ -281,7 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 7. Selected work video wall: every film plays by itself while it is on screen,
     //    and opens fullscreen on click. Tiles keep preload="none", so nothing is
     //    fetched until the wall is actually scrolled to.
-    const wallTiles = document.querySelectorAll('.wall-tile[data-video]');
+    const wallTiles = document.querySelectorAll('.wall-tile[data-video], .cs_film[data-video]');
     const inView = 'IntersectionObserver' in window
         ? new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -300,5 +301,117 @@ document.addEventListener('DOMContentLoaded', () => {
         tile.addEventListener('click', () => {
             openVideoLightbox(tile.getAttribute('data-video'), tile.getAttribute('data-title') || 'film.mp4');
         });
+    });
+
+    // The mobile campaign row used to be scroll-jacked: scrolling down slid
+    // the cards sideways. Ateh asked for it gone -- the three cards simply
+    // stack at 767px now, which needs no script at all.
+});
+
+/* ---- Campaign tally -------------------------------------------------
+   The final figures are already in the HTML. This only animates them, and
+   it only blanks an element to 0 at the moment it starts counting -- so a
+   reader who never triggers the observer, has JS off, has asked for less
+   motion, or lands mid-section still sees the real number. Shipping zeros
+   and filling them in later put "0 views, 0 campaigns" on Ateh's screen.
+   ------------------------------------------------------------------- */
+(function () {
+    var row = document.getElementById('tally');
+    if (!row) return;
+
+    var nums = row.querySelectorAll('.tally_num');
+    if (!nums.length) return;
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window) || !window.requestAnimationFrame) return;
+
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
+
+    var run = function () {
+        var DUR = 1400;
+        for (var i = 0; i < nums.length; i++) {
+            (function (el) {
+                var to = parseInt(el.dataset.to, 10);
+                if (!isFinite(to)) return;
+                var suffix = el.dataset.suffix || '';
+                var prefix = el.dataset.prefix || '';
+                var final = el.textContent;
+                var t0 = null;
+                var step = function (t) {
+                    if (t0 === null) t0 = t;
+                    var k = Math.min((t - t0) / DUR, 1);
+                    var eased = 1 - Math.pow(1 - k, 3);   // ease-out: it lands, not stops
+                    var now = to * eased;
+                    // Count the view total in the same readable full-number
+                    // format as the 22K visits tile, then settle on 1M+.
+                    var mid = fmt(Math.round(now));
+                    el.textContent = (k === 1) ? (el.dataset.display || final) : prefix + mid + suffix;
+                    if (k < 1) window.requestAnimationFrame(step);
+                };
+                window.requestAnimationFrame(step);
+            })(nums[i]);
+        }
+    };
+
+    var seen = false;
+    var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting && !seen) {
+                seen = true;
+                io.disconnect();
+                run();
+            }
+        }
+    }, { threshold: 0.1 });
+
+    // The real numbers stay on screen until the animation actually starts.
+    // Nothing is ever blanked in advance, so there is no path on which a
+    // reader is left looking at "0 views, 0 campaigns" -- which is exactly
+    // what Ateh saw when this shipped zeros and waited for the observer.
+    io.observe(row);
+})();
+
+/* Case-study stats: animate each figure when it enters view, matching the homepage
+   tally. Every real value is already in the HTML -- the script only animates it, so
+   with JS off, reduced motion on, or the observer never firing, the reader still sees
+   the true number and never a zero. */
+(function () {
+    var figures = document.querySelectorAll('[data-count-up] [data-to]');
+    if (!figures.length || !('IntersectionObserver' in window) || !window.requestAnimationFrame) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
+
+    Array.prototype.forEach.call(figures, function (figure) {
+        var to = parseInt(figure.dataset.to, 10);
+        if (!isFinite(to)) return;
+        var final = figure.textContent;
+        var suffix = figure.dataset.suffix || '';
+        var seen = false;
+        var io = new IntersectionObserver(function (entries) {
+            for (var i = 0; i < entries.length; i++) {
+                if (!entries[i].isIntersecting || seen) continue;
+                seen = true;
+                io.disconnect();
+                var start = null;
+                var step = function (time) {
+                    if (start === null) start = time;
+                    var k = Math.min((time - start) / 1400, 1);
+                    var eased = 1 - Math.pow(1 - k, 3);
+                    figure.textContent = k === 1 ? final : fmt(Math.round(to * eased)) + suffix;
+                    if (k < 1) window.requestAnimationFrame(step);
+                };
+                window.requestAnimationFrame(step);
+            }
+        }, { threshold: 0.1 });
+        io.observe(figure.closest('[data-count-up]') || figure);
+    });
+})();
+
+/* Close the mobile secondary-nav menu after choosing a destination. */
+document.querySelectorAll('.nav_more_menu a').forEach(function (link) {
+    link.addEventListener('click', function () {
+        var menu = link.closest('.nav_more');
+        if (menu) menu.open = false;
     });
 });
