@@ -1,7 +1,8 @@
 # Ateh-portfolio — read this before changing anything
 
 Personal portfolio for **Ateh Ugoji**. Plain HTML, CSS and vanilla JS. No build step,
-no dependencies, no framework. Deployed (eventually) to **atehofficial.com**.
+no dependencies, no framework. **Live at https://ateh-portfolio.vercel.app**, deployed
+automatically from `main`.
 
 Run it: `python3 -m http.server 4174 --bind 127.0.0.1`
 
@@ -367,7 +368,8 @@ anything new with `ffmpeg` before committing it.
 ## AEO
 
 Set up from [openaeo](https://github.com/wespreadjam/openaeo): Person schema,
-canonical and absolute OG URLs on atehofficial.com, `robots.txt`, `sitemap.xml`, `llms.txt`.
+canonical and absolute OG URLs on **ateh-portfolio.vercel.app**, `robots.txt`,
+`sitemap.xml`, `llms.txt`.
 **Add every new page to `sitemap.xml` and `llms.txt`.**
 
 **The positioning, as Ateh set it (25 Dec):** "video creator and content
@@ -381,8 +383,9 @@ with startups anywhere and must not read as Nigeria-only.
 home-page description did, which read as employment and made the Octant grant
 look like a client. Campaigns are *for* clients; Octant is a grant, always.
 
-Still to do: deploy, submit to Search Console and Bing, and make the Carrd, Notion,
-Karma HQ, X and LinkedIn bios match the startup-video line. The Notion About page
+Still to do: submit to Search Console and Bing — the URL is settled now, so this is no
+longer blocked — and make the Carrd, Notion, Karma HQ, X and LinkedIn bios match the
+startup-video line. The Notion About page
 dates the award to 2023; it is 2024.
 
 ## Before saying it's done
