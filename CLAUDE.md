@@ -100,7 +100,7 @@ second accent colour.
 |---|---|
 | Award | Media Person of the Year, **2024**, at **age 16**, ByteOnchain Award Night. The event and the "Web3 Contributors" category are deliberately **not** printed on the site. [Post](https://x.com/AtehOfficial/status/1853219046000353767) |
 | SenseiFi | 3-week campaign & direction. 100K+ views, 22K site visits in one day, 200+ new X followers |
-| OffChart NXT | A **StartupSouth** conference, Port Harcourt, 22–23 Oct 2026, "Growth Doesn't Follow Maps". Storytelling lead, 10+ short-form videos, 6K+ pre-event views, 100+ registrations |
+| OffChart NXT | The **11th #StartupSouth** conference, Port Harcourt, 22–23 Oct 2026, "Growth Doesn't Follow Maps"; ₦30m founder prize pool backed by Paystack, NITDA and Renaissance Africa Energy. Ateh **pitched the work**, led **3 editors**, shipped **10+ short-form videos cut from the event and run as paid ads**, **50+ converted**. The old "6K+ pre-event views" and "100+ registrations" were both wrong (old site copy); Ateh gave the real figures 30 Dec. **Ateh was not paid for it — never put that on the site, they said so explicitly.** |
 | Octant | **A grant, not a client.** Cinematic Streak V2 funded by **27 contributors** in Octant Epoch 9. Youngest grantee; one of only **two Africans** in the round. 50+ films, 60+ creators trained, 150K+ impressions |
 | Clients | SenseiFi, BMedia, OffChart NXT. **Octant is not a client** — keep it out of "worked with" |
 
@@ -160,9 +160,14 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   embed script** — that script is ~200 KB of third-party JS per page, ignores
   the design system and tracks the reader. The text and the counts are real,
   pulled with `escape9th/x-post-reader` (free fxtwitter mirror, no key); each
-  card links to the post. Its bundled CLI prints a `--cursor` hint but never
-  accepts the flag, so paging past the newest 50 needs a direct call to
-  `https://api.fxtwitter.com/2/profile/<handle>/media?count=50&cursor=...`.
+  card links to the post.
+  **As of 30 Dec the mirror's profile and media endpoints all return 404**, including
+  `@AtehOfficial`, which was swept for 714 media posts on 26 Dec. So every account
+  total on this site — 55,313 Create West Africa, 555,146 Ateh's own media, 217,144
+  CTNG — is a **frozen 26 Dec snapshot that cannot be re-counted**. Still honest as
+  recorded; never promise Ateh a recount. Only single-post lookups still work:
+  `api.fxtwitter.com/<handle>/status/<id>` and `api.fxtwitter.com/i/status/<id>`,
+  both 200 on 30 Dec.
   Quote verbatim, mark any cut with an ellipsis, and never invent a post.
 - **The sticky nav bar on mobile** carries only `selected work`, `ventures` and
   `what i do` (Ateh, 25 Dec) — about, press and contact get `.nav-secondary`
@@ -173,6 +178,52 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   all five (`index`, `ventures`, and the three under `work/`) — tagging only
   the home page left every other page overflowing at 375px.
 
+- **The nav carries `speaking`, not `about` or `contact`** (Ateh, 26 Dec).
+  About says the same thing as what i do, and contact is the button. Primary
+  links stay four (`selected work`, `ventures`, `resources`, `what i do`);
+  `speaking` and `press` are `.nav-secondary`, desktop only, because a fifth
+  primary overflows at 375px. Changed on all seven pages.
+- **The campaigns stat band uses `.card_grid` / `.card` / `.card_title` /
+  `.card_body` — the same boxes as "what i do"** (Ateh, 26 Dec). A bespoke tile
+  was built for it first and Ateh's reply was *"where is your design ethic? did
+  you understand how this site does design?"* **Never invent a second kind of
+  tile.** The number is a `.card_title`, so it is already blue Inter Tight;
+  only its size is set. It reads **1M+**, not 1,000,000+ — "the M makes more
+  sense than multiple zeros".
+- **A counter never ships zeros.** The real figure lives in the HTML and the
+  script only animates it; nothing is blanked in advance. The first version
+  shipped `0` and filled it in from an IntersectionObserver, so Ateh opened the
+  page and read *"0 views, 0 campaigns, 0 site visits"*. Any number that
+  animates must be correct with JS switched off.
+- **Book a 30-min call is the primary action, everywhere** (Ateh, 26 Dec):
+  `https://cal.com/chukwuladi-ugoji-xxk7lz/30min`, on the nav button, the hero,
+  both closing CTA bands and the contact line, across all seven pages, opening
+  in a new tab. The pre-written inquiry email stays as the quiet secondary in
+  the contact section — some people will not book a call with a stranger, and
+  losing them is worse than the friction. Ateh's reasoning: everyone else's
+  funnel is a call, and a call gets to the problem faster than an email thread.
+- **Campaign cards show the numbers as numbers** (Ateh, 26 Dec). They were
+  there all along in 13.5px grey `.work_role`, which is the same as not being
+  there: Ateh read the section and said there were no numbers in it. They are
+  now `.work_stats` — figure in blue Inter Tight 22px, label under it, same
+  shape as `.cs_stat`. **A result buried in body-grey is not on the page.**
+  The OffChart card's "6K+ pre-event views" is gone: it came off old site copy,
+  was never counted, and was never scoped to Ateh's window (their correction).
+- **`/speaking/` is the in-depth page; the home section carries photos, not
+  links** (Ateh, 26 Dec). A reader who taps through to X is gone, so the
+  speaking rows are plain text with **one internal link** to `/speaking/`.
+  Above them, `.speak_shots` holds **two** real photos, 16/9, two across. **Only real photos go in
+  that strip** — most of what the posts carry is flyers, banners and a shot of
+  a phone screen; padding it with those would be worse than three.
+  Every row is framed by **what Ateh taught or hosted, not which community ran
+  the room**: the claim is startups and storytelling, and Ateh is explicit that
+  they are not a crypto person. Event names are facts and stay.
+  The X Space is out; OffchartNXT is out (promoted, did not speak).
+  **Speaking is supporting evidence, not the pitch** — making videos is the
+  product, the award is the headline, being a thought leader is the backup.
+  `.speak_shots img` needs `height: auto`: the HTML `height` attribute maps to
+  a presentational height that beats `aspect-ratio`, and without it the three
+  shots render 600/675/900px tall.
 - **`/resources/` is the lead magnet** (Ateh, 25 Dec), modelled on
   [romeoonchain's unlock page](https://romeoonchain.github.io/resources/) but
   rebuilt in this design system — his is dark/red, ours stays cream. Three
@@ -245,6 +296,49 @@ Page order: hero → worked with → the films → campaigns → what i do → a
 - **The nav now carries four primary links** (`selected work`, `ventures`,
   `resources`, `what i do`). Measured at 375px: no overflow, nav height
   unchanged at 91px. `about`, `press` and `contact` stay `.nav-secondary`.
+
+- **Nothing on this site hijacks the scroll** (Ateh, 30 Dec). The mobile campaign
+  row was a 140vh sticky track with JS sliding the cards sideways as you scrolled
+  down, the next card clipped at the screen edge. Ateh: *"where they are going,
+  it's not that beautiful."* The three cards stack at 767px, like everything else
+  at that width. When a row stops being a carousel, the equal-height rules go with
+  it: a fixed `.work_meta` height leaves dead white space under a card with fewer
+  stats.
+- **The three campaign cards are SenseiFi, Octant and CTNG** (Ateh, 30 Dec).
+  OffChart moved behind the **"see more campaign work"** link, which keeps that
+  wording — Ateh asked for the link text to stay as it is. CTNG is the stronger
+  case study and the better page to land on. OffChart stays in the worked-with
+  marquee: it is still a client.
+- **Self-host every image.** The Octant card was hotlinked from `pbs.twimg.com`
+  and would have broken silently whenever X changed the URL.
+- **Card text colour must match what is behind it.** `.work_still-2` kept
+  `color: var(--k)` from when it was a pale gradient; with a photo and a 0.72
+  scrim behind it the title was dark on dark and unreadable. Ateh read it on the
+  live page before anyone else did.
+- **The only colour tokens are the ones in the table above.** `var(--muted)` does
+  not exist — the muted grey is `--m`. A typo'd token fails silently.
+
+- **The $168K tile: Ateh keeps it, and the derivation is known** (30 Dec).
+  `800 ETH (partner-wide ICM aggregate) x 10% (Ateh's attribution) x ~$2,100/ETH
+  = $168,000`. Ateh's meaning is **"I helped them bring in approximately $168K"**,
+  not a cut of the money. **Swapping it for the $7,000 Octant grant was offered and
+  declined — never offer it again.** The risk is not the number, it is that the
+  answer to "where does that come from?" is four steps long.
+- **Based Creators figures are off-limits on the site.** The 800+ ETH and 630 ETH
+  posts both post-date Ateh's 1 Jan end date, are partner-wide across many
+  campaigns and many people, and were never broken down. The Agency's 4444 has no
+  published raise total (Scatter showed 1,629/4,444 minted, 3.90 ETH volume), and
+  TitaniumFi's numbers are a $1,000 Zealy pool and AUM *scenarios* — its fund page
+  reads zero and investors were refunded. Ateh's role: announced 9 Nov 2025, ended
+  1 Jan.
+- **"CJMG" and "City NG" both mean CTNG** — the same company misheard twice in one
+  voice message. The 1.5M views estimate was built on that list and double-counted;
+  it also needed Based Creators to supply 800,000 views when the only Based
+  Creators account ever measured had 55,313. **1M+ stays.**
+- **CTNG is 10 creators, not 12 housemates** (Ateh, 30 Dec: *"Put 10"*). The 7 Oct
+  launch post is the source — *"1 house. 10 creators. 4 projects."* — so the noun
+  follows the number. Changed in the home card pill, the case study's stat row and
+  `llms.txt`. The old 12 came from earlier research and was never sourced.
 
 ## Page weight
 
