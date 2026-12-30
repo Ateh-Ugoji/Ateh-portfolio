@@ -1399,6 +1399,71 @@ produced these numbers no longer work (see §3l).
    anyone who reaches the bottom of it. Every other page has the full footer.
 2. **The 10-vs-twelve conflict is still live in the CTNG body copy.** See §3l.
 
+## 3o. The Agency / Based Creators page — PLAN ONLY, nothing built
+
+Ateh asked to plan this after the PR. Nothing below is built.
+
+### The recommendation: one role page, not three campaign pages
+
+The obvious move is a case study for The Agency, and I think it is the wrong one.
+Three reasons:
+
+1. **Three more crypto nouns.** The Agency, 4444, $SIGNALS, PSX, TitaniumFi — a
+   campaign page for each would put five on a site that currently contains the word
+   "crypto" zero times, right after Ateh said they do not want to be read as web3.
+2. **Every number fails the date test.** 800+ ETH and 630 ETH were both posted after
+   1 Jan. 4444 has no published raise. TitaniumFi's fund page reads zero and
+   investors were refunded. A campaign page with no defensible result is a page that
+   invites the one question Ateh cannot answer.
+3. **The actual asset is the title, and it has no home on the site at all.** Ateh was
+   **West African President of Create West Africa, at Based Creators** — and that
+   appears nowhere. Not in the nav, not in a card, not in `llms.txt`. It is the only
+   executive title in the portfolio and the site is silent on it.
+
+**So: one page, `/work/based-creators/`, about the role, with The Agency, 4444 and
+TitaniumFi as campaigns inside it.** A president who ran marketing across a partner
+network reads as a growth operator. Three separate token-campaign pages read as a
+crypto marketer. Same facts, and the first is what Ateh says they want to be.
+
+### What the page can claim today, without anything new from Ateh
+
+| Claim | Status |
+|---|---|
+| West African President, Create West Africa, at Based Creators | **Solid** — Ateh's own 9 Nov post, 11,128 views, verified live 30 Dec |
+| Nov 2025 – 1 Jan | **Solid** — announcement post plus Ateh's own end date |
+| 55,313 views across 89 media posts, `@CreateWestAF` | **Solid as a 26 Dec snapshot**, and must be labelled as one; it cannot be re-counted (§3l) |
+| Marketing support across The Agency, the 4444 genesis collection and TitaniumFi | **Solid as participation**, with no number attached |
+| Community calls, creator contests, CreateLokoja chapters, The Arena partnership | **Solid as activity**, from public posts |
+| Any ETH figure | **Not usable.** See §3l |
+
+That is enough for a real page: a title, a window, a measured account total, and three
+named partner campaigns. It is thinner on outcomes than CTNG, and it should not pretend
+otherwise.
+
+### What is needed from Ateh before it is worth building
+
+1. **The Agency's profile**, which they are sending — so the 800 ETH can be sourced and
+   ideally re-dated into the Nov–Dec window. If any part of it accrued before 1 Jan,
+   the strongest claim on the page becomes available.
+2. **What they actually did**, in the shape that worked for OffChart: did they run a
+   team, how many people, which campaigns did they personally lead rather than support,
+   and what did they ship. "Led three editors" turned OffChart from a weak page into
+   the best evidence on the site. The same question will do the same here.
+3. **A logo** for the worked-with marquee. It currently carries four: bmedia, offchart,
+   senseifi, the-creative-hut. Based Creators is a real client relationship and is
+   missing from it.
+4. **Whether Based Creators goes in the campaign row.** It is three cards and Ateh set
+   that order on 30 Dec. This page would most likely sit behind the see-more link
+   alongside OffChart rather than displacing a card.
+
+### The honest risk, stated once
+
+This is the thinnest-evidence page on the site and the most crypto-adjacent. It is
+worth building for the **title**, not the numbers. If Ateh cannot answer question 2
+with something concrete, the better version is not a page at all — it is one line in
+the about section and an entry in `llms.txt`, which costs nothing and still gets the
+presidency in front of an answer engine.
+
 ## 3g. Built 26 Dec, third pass
 
 - [x] **The stat band is the site's own card.** It was a bespoke tile and Ateh
