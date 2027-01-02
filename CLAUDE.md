@@ -375,6 +375,11 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   saying Ateh was not paid for the OffChart work, which Ateh said must never be
   public. **`netlify.toml`'s build command is the only thing stripping them.**
   Add any new internal file to *both* that command and `.vercelignore`.
+  **The Netlify MCP connector is signed in to someone else's account**, not
+  Ateh's. `ateh-portfolio.netlify.app` is on **Ateh's own** Netlify account and
+  does not appear in anything those tools list, so never judge the deploy from
+  them — check the live URL over HTTP instead. Other sites those tools show
+  belong to that other person: leave them alone.
   Vercel is left connected as a fallback (project
   `prj_4dDZH0M6nUbxQ1GpW59j6UjVaksR`, scope `team_wM7KrhrNlogku66nsNbfTcEq`),
   which is also why `vercel.json` stays in the repo.
@@ -404,11 +409,6 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   rejected it by name. Two real files, `assets/favicon-32.png` and
   `assets/favicon-180.png` (also the `apple-touch-icon`), cropped with ffmpeg and
   repeated in all eight pages' `<head>`. It replaced a blue play-button SVG data URI.
-
-- **There is an old Netlify site live at `ifeanyi-ugoji.netlify.app`** (found
-  2 Jan): a previous portfolio titled *"Ifeanyi Ugoji portfolio"*, with
-  `<h1>Ifeanyi Ugoji`, public and indexable under the name Ateh does not go by.
-  Not this repo. **Ateh's to delete — do not touch it.**
 
 ## Page weight
 
