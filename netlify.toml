@@ -1,0 +1,40 @@
+# Netlify configuration.
+#
+# READ THIS BEFORE CHANGING IT. `.vercelignore` and `vercel.json` mean NOTHING
+# to Netlify. The moment the site moved here (2 Jan) every internal note became
+# publicly readable — CLAUDE.md, LUMI.md, tasklist.md, SEARCH-CONSOLE.md,
+# PLAN.md and README.md all answered 200, including the line saying Ateh was
+# not paid for the OffChart work, which Ateh said must never be public.
+#
+# The build command below is the ONLY thing keeping them off the deployed site.
+# If a new internal file is added, add it here AND to .vercelignore.
+
+[build]
+  # There is no build: the site is plain HTML with no dependencies. This runs on
+  # Netlify's copy of the repo and strips the files that must not ship. It never
+  # touches the repo itself.
+  command = "rm -rf CLAUDE.md PLAN.md README.md tasklist.md SEARCH-CONSOLE.md LUMI.md vercel.json .vercelignore .claude"
+  publish = "."
+
+# Headers carried over from vercel.json so the move changes nothing a browser sees.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"

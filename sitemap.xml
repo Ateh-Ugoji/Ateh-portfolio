@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ateh-portfolio.vercel.app/</loc>
+    <loc>https://ateh-portfolio.netlify.app/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://ateh-portfolio.vercel.app/ventures/</loc>
+    <loc>https://ateh-portfolio.netlify.app/ventures/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://ateh-portfolio.vercel.app/resources/playbook/</loc>
+    <loc>https://ateh-portfolio.netlify.app/resources/playbook/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ateh-portfolio.vercel.app/resources/</loc>
+    <loc>https://ateh-portfolio.netlify.app/resources/</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://ateh-portfolio.vercel.app/speaking/</loc>
+    <loc>https://ateh-portfolio.netlify.app/speaking/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
-    <loc>https://ateh-portfolio.vercel.app/work/ctng/</loc>
+    <loc>https://ateh-portfolio.netlify.app/work/ctng/</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://ateh-portfolio.vercel.app/work/senseifi/</loc>
+    <loc>https://ateh-portfolio.netlify.app/work/senseifi/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://ateh-portfolio.vercel.app/work/octant/</loc>
+    <loc>https://ateh-portfolio.netlify.app/work/octant/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://ateh-portfolio.vercel.app/work/startupsouth/</loc>
+    <loc>https://ateh-portfolio.netlify.app/work/startupsouth/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>

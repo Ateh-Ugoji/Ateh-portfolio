@@ -2028,3 +2028,36 @@ overflow at 375px; 13 `ld+json` blocks valid; all 9 pages 200.
       Edit with Claude is — a Claude skill, a prompt set, or a repo).
 - [ ] Click the FormSubmit **"Activate Form"** link, then swap `ENDPOINT` to the
       random alias so the address is not sitting in public HTML.
+
+## 3v. Moved to Netlify (Ateh, 2 Jan)
+
+Ateh: *"so we've moved to netlify / vercel isn't working for some people."*
+The site is **https://ateh-portfolio.netlify.app**.
+
+**They were right, and my earlier diagnosis was wrong.** On 30 Dec I put the
+Vercel timeout down to this sandbox's own network. Measured again 2 Jan:
+`vercel.com` 200, `netlify.com` 200, both other Netlify sites 200 — but
+`ateh-portfolio.vercel.app` **and the bare `vercel.app`** accept the TCP
+connection and drop it right after the TLS Client hello. That is SNI filtering,
+not a sandbox problem. Several ISPs blanket-block `.vercel.app` over phishing.
+So for those people the site never loaded, and every canonical was pointing them
+at the unreachable host.
+
+- [x] Repointed **101** URL references across 12 files: canonicals, `og:url`,
+      `sitemap.xml`, the `robots.txt` Sitemap line, `llms.txt` and the Person
+      schema. Zero `vercel.app` left in anything shipped.
+- [x] **Closed a live exposure.** `.vercelignore` means nothing to Netlify, so
+      `CLAUDE.md`, `LUMI.md`, `tasklist.md`, `SEARCH-CONSOLE.md`, `PLAN.md` and
+      `README.md` were all answering **200** on the live site — including
+      *"Ateh was not paid for it — never put that on the site"* and the full
+      $168K derivation. `netlify.toml` now strips them at build, and carries
+      over the security and cache headers from `vercel.json`.
+
+**Found while doing it, and it is Ateh's call, not mine:**
+- [ ] `ifeanyi-ugoji.netlify.app` is **live**, public and indexable — an old
+      portfolio titled *"Ifeanyi Ugoji portfolio"* with `<h1>Ifeanyi Ugoji`,
+      under the name Ateh does not go by. Not this repo. Delete it?
+- [ ] Search Console / Bing: the verified property must be the **Netlify** URL
+      now. `SEARCH-CONSOLE.md` still says Vercel in places.
+- [ ] When `atehofficial.com` is bought, one find-and-replace of
+      `https://ateh-portfolio.netlify.app` flips the whole site over.
