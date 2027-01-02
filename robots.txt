@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ateh-portfolio.vercel.app/sitemap.xml
+Sitemap: https://ateh-portfolio.netlify.app/sitemap.xml

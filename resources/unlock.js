@@ -1,12 +1,12 @@
 /* Resources unlock gate.
 
-   Four steps: paste the post -> follow -> email -> files. Progress is kept in
-   localStorage so a visitor who follows, leaves and comes back does not start
-   over.
+   Three steps: follow -> email -> files. Progress is kept in localStorage so a
+   visitor who follows, leaves and comes back does not start over.
 
-   Step 1 is not security -- it is the point. Making people fetch the link of
-   the post they came from sends them back to that post, and that traffic is
-   what lifts the post. Ateh asked for it for exactly that reason.
+   There used to be a step 0 that asked the reader to paste the link of the post
+   they arrived from, which sent traffic back to that post. Ateh asked for it in
+   December and asked for it to go on 2 January. It is gone; do not add it back
+   without them saying so.
 
    The whole gate is honour-system, deliberately. X has no free way to verify a
    follow or a click, so anything stricter would be theatre that punishes
@@ -43,16 +43,20 @@
     // While this is empty NO button is shown at all. Never render a download
     // control that has nowhere to go; that is the loop this replaced.
     const BUNDLE = '';
+    // The one resource that exists today. It is a page, not a file, so it is
+    // never a link to nowhere -- which is why it is shown on its own and not
+    // folded into BUNDLE.
+    const PLAYBOOK = '/resources/playbook/';
     const KEY = 'atehResources';
-    const LAST = 4;
+    const LAST = 3;
     // Bump when the steps change. Saved progress from an older shape is
     // dropped rather than resumed: a three-step visit used to restore straight
     // onto the unlocked step of the four-step flow, so the reader arrived at
     // "you're in" having done nothing.
-    const VERSION = 2;
+    const VERSION = 3;
 
     const $ = (id) => document.getElementById(id);
-    const steps = [$('step1'), $('step2'), $('step3'), $('step4')];
+    const steps = [$('step1'), $('step2'), $('step3')];
     if (!steps[0]) return;
 
     const dots = Array.from(document.querySelectorAll('.res_dots i'));
@@ -100,52 +104,7 @@
         }
     };
 
-    /* --- step 1: the post ------------------------------------------------ */
-    const postField = $('post');
-    const msg1 = $('msg1');
-
-    // Matches a status link on x.com or twitter.com belonging to HANDLE.
-    const POST_RX = new RegExp(
-        '^(?:https?://)?(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/' +
-        HANDLE + '/status(?:es)?/(\\d{5,25})', 'i'
-    );
-
-    const failPost = (text) => {
-        msg1.textContent = text;
-        msg1.className = 'res_msg res_msg-err';
-        postField.classList.add('res_input-bad');
-    };
-
-    const checkPost = () => {
-        const value = postField.value.trim();
-        postField.classList.remove('res_input-bad');
-
-        if (!value) { failPost('Paste the link to one of my posts first.'); return; }
-
-        if (!POST_RX.test(value)) {
-            // Name the mistake rather than repeat the same error at them.
-            const other = value.match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status/i);
-            failPost(other
-                ? 'That post is by @' + other[1] + '. Paste one of mine — @' + HANDLE + '.'
-                : "That isn't a link to a post on X. It should look like x.com/" + HANDLE + '/status/…');
-            return;
-        }
-
-        state.post = value.split('?')[0].replace(/^(?!https?:\/\/)/, 'https://');
-        save();
-        msg1.textContent = '';
-        msg1.className = 'res_msg';
-        show(2, true);
-    };
-
-    $('next1').addEventListener('click', checkPost);
-    postField.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkPost(); } });
-    // A correct paste should just go through; no reason to make them click too.
-    postField.addEventListener('paste', () => setTimeout(() => {
-        if (POST_RX.test(postField.value.trim())) checkPost();
-    }, 40));
-
-    /* --- step 2: the follow ---------------------------------------------- */
+    /* --- step 1: the follow ---------------------------------------------- */
     const tickWrap = $('tickWrap');
     const followed = $('followed');
     const hint1 = $('hint1');
@@ -180,9 +139,9 @@
         hint1.textContent = on ? 'Thanks for the follow.' : 'Tick the box once you have followed.';
     });
 
-    $('next2').addEventListener('click', () => { if (state.followed) show(3, true); });
+    $('next2').addEventListener('click', () => { if (state.followed) show(2, true); });
 
-    /* --- step 3: the email ----------------------------------------------- */
+    /* --- step 2: the email ----------------------------------------------- */
     const emailField = $('email');
     const msg3 = $('msg3');
     const next3 = $('next3');
@@ -237,8 +196,7 @@
                 headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     email: value,
-                    post: state.post || '',
-                    source: 'ateh.com/resources',
+                    source: 'ateh-portfolio.vercel.app/resources',
                     _subject: 'New resources sign-up: ' + value,
                     // reCAPTCHA cannot run on an AJAX post, so it has to be off
                     // here; the honeypot below is what catches bots instead.
@@ -274,9 +232,7 @@
         restart.addEventListener('click', () => {
             try { localStorage.removeItem(KEY); } catch (e) { /* private mode */ }
             state = { v: VERSION };
-            postField.value = '';
             emailField.value = '';
-            msg1.textContent = ''; msg1.className = 'res_msg';
             msg3.textContent = ''; msg3.className = 'res_msg';
             followed.checked = false;
             followed.disabled = true;
@@ -294,7 +250,6 @@
     });
 
     /* --- restore ---------------------------------------------------------- */
-    if (state.post) postField.value = state.post;
     if (state.clicked) enableTick();
     if (state.followed) {
         followed.checked = true;
@@ -308,7 +263,6 @@
 
     let start = 1;
     if (state.email || state.skipped) start = LAST;
-    else if (state.followed) start = 3;
-    else if (state.post) start = 2;
+    else if (state.followed) start = 2;
     show(start, false);
 })();
