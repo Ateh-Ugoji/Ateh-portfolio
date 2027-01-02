@@ -1983,3 +1983,48 @@ Paste this as one message:
       of bringing it in after the cards.
 - [ ] Review the resulting mobile and desktop behavior, then push the portfolio
       changes and open a PR against `main`.
+
+## 3u. The gate loses a step, and gains a resource (Ateh, 2 Jan)
+
+Ateh: *"Build the email part that gives free details / but remove the 'copy link'
+thing / Just add the part that gives people access to free resources to run
+strategy/videos for their startups / And also have editing tools to edit with ai."*
+
+**The paste-the-post step is gone.** `/resources/` is now three steps — follow →
+email → files — and `VERSION` went to 3 with it. This **reverses Ateh's own 25 Dec
+decision**, which was recorded in `CLAUDE.md` as "never remove it again" because
+making people fetch the link sent traffic back to the post. Their 2 Jan word
+overrides it; the rule has been rewritten so no future session re-adds it.
+
+**The email step now leads somewhere.** The blocker was that it never could:
+`BUNDLE` is empty, the three packs are files only Ateh has, and the rule is never
+to render a download control with nowhere to go. So the unlocked step now hands
+over `/resources/playbook/` — **a page, not a file**, which cannot dead-end.
+
+**`/resources/playbook/` — the startup video playbook.** Free, ungated, in the
+`.cs_*` system. One countable action → the barrier, marked *stated* or *guess* →
+a cut built around that barrier → the channel where the buyer is → a baseline
+written down first. Plus a section on where AI genuinely helps in editing and
+where it does not. Built on Ateh's own method, quoting no client numbers; it
+links to the case studies instead. In `sitemap.xml` and `llms.txt`.
+
+**The favicon is Ateh's face**, cropped from `assets/profile.jpg` — the selfie
+with the cap. Ateh rejected `portrait.jpg` by name. Replaced a blue play button
+on all eight pages.
+
+**Also fixed in passing:** the CTNG structured data still described "a 12-person
+creator residency" — the 12 Ateh corrected to 10 on 30 Dec. It was the last one
+left anywhere on the site.
+
+**Verified:** 3 dots and 3 steps; a fresh visitor starts at "step 1 of 3 · the
+follow"; planted **v2 four-step state with an email was dropped**, so nobody is
+told "you're in, your email is in" having done nothing; the playbook button
+measures 58px and the empty-href bundle button measures **0**; no horizontal
+overflow at 375px; 13 `ld+json` blocks valid; all 9 pages 200.
+
+**Still waiting on Ateh** — unchanged by this:
+- [ ] The three pack files, as **one** link for `BUNDLE` (sound pack name and
+      size; fonts, **and whether each is licensed to redistribute**; what shape
+      Edit with Claude is — a Claude skill, a prompt set, or a repo).
+- [ ] Click the FormSubmit **"Activate Form"** link, then swap `ENDPOINT` to the
+      random alias so the address is not sitting in public HTML.

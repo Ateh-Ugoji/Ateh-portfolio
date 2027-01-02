@@ -228,19 +228,19 @@ Page order: hero → worked with → the films → campaigns → what i do → a
 - **`/resources/` is the lead magnet** (Ateh, 25 Dec), modelled on
   [romeoonchain's unlock page](https://romeoonchain.github.io/resources/) but
   rebuilt in this design system — his is dark/red, ours stays cream. Three
-  steps: **paste the post → follow on X → email → files**.
-  **Step 1 is not security, it is the point** (Ateh, 25 Dec): making people
-  fetch the link of the post they arrived from sends them back to that post,
-  and that traffic lifts it. It was briefly dropped as friction and Ateh put it
-  back for exactly that reason — never remove it again. The regex only accepts
-  a status link on `x.com`/`twitter.com` belonging to `AtehOfficial`, names the
-  wrong handle back when someone pastes another account's post, and strips
-  tracking params before storing.
+  steps: **follow on X → email → files**.
+  **The paste-the-post step is gone** (Ateh, 2 Jan: *"remove the 'copy link'
+  thing"*). It asked the reader for the link of the post they arrived from, and
+  it existed because that traffic lifted the post — Ateh had it dropped once as
+  friction and put it back on 25 Dec for exactly that reason, with the note
+  "never remove it again". **Their 2 Jan instruction overrides that**: it is
+  removed, along with its `AtehOfficial` status-link regex. Do not add it back
+  unless Ateh asks for it.
   The gate is **honour-system** and that is deliberate: X has no free way to
   verify a follow, so anything stricter is theatre that only punishes honest
   people. Progress lives in `localStorage` under `atehResources`, so a visitor
   who follows, leaves and returns does not start over. There is a visible
-  **skip** on step 2 — never remove it, a gate with no exit reads as a trap.
+  **skip** on the email step — never remove it, a gate with no exit reads as a trap.
   **Email capture runs on FormSubmit** (26 Dec), chosen because it needs no
   account, no API key and no payment: you POST to
   `https://formsubmit.co/ajax/<address>` and it forwards to that inbox.
@@ -284,9 +284,11 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   entered nothing. A version mismatch drops the old state and starts at step 1.
   **Never tell a reader they did something they did not do.** The inbox line
   is a separate element shown only when `state.email` exists, because the step
-  can be skipped. Step 4 also carries **Start over**, which clears the state.
-  **The four steps stay four** (Ateh, 26 Dec): the flow ends on
-  "step 4 of 4 · unlocked", not on a single merged "you're in" screen.
+  can be skipped. The last step also carries **Start over**, which clears the state.
+  **The steps stay separate** (Ateh, 26 Dec): the flow ends on its own
+  "step 3 of 3 · unlocked", not on a single merged "you're in" screen. It was
+  four steps until the post step came out on 2 Jan; `VERSION` went to 3 with it,
+  because saved four-step progress would otherwise restore onto the wrong screen.
   **Test by pixels, not by the property.** The bug survived a test that
   checked `el.hidden`, which was `true` the whole time. Use
   `getBoundingClientRect()` and assert nothing with an empty `href` renders.
@@ -294,6 +296,22 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   words; the files do not exist yet, so each card carries a `To fill in:` block
   with the exact question. **The typography pack needs a licence check before
   any font ships.**
+- **`/resources/playbook/` is the one resource that exists** (2 Jan, from Ateh's
+  *"give people access to free resources to run strategy/videos for their
+  startups"*). It is a **page, not a file**, which is the point: it can never be
+  a link to nowhere while `BUNDLE` is empty, so the unlocked step always hands
+  over something real. It is **ungated** — linked from the packs section and from
+  the last step, and reachable without the gate — because a method is worth more
+  in circulation and the gate is there for the packs.
+  Its spine is Ateh's own campaign method, not invented advice: one countable
+  action → the barrier, marked *stated* or *guess* → a cut built around that
+  barrier → the channel where the buyer is → a baseline written down first. The
+  "sell the outcome and the campaign, not the film" line and the stated/guess
+  distinction both come from Ateh's outreach playbook. **It quotes no client
+  numbers**; it links to `/work/senseifi/` and `/work/startupsouth/` instead.
+  It uses `.cs_*` and **no bulleted lists** — every `ul` in `styles.css` is
+  `list-style: none`, so the site has none; the pattern is `.cs_block p` with a
+  bold lead-in, which `.cs_block p strong` already styles.
 - **The nav now carries four primary links** (`selected work`, `ventures`,
   `resources`, `what i do`). Measured at 375px: no overflow, nav height
   unchanged at 91px. `about`, `press` and `contact` stay `.nav-secondary`.
@@ -366,6 +384,12 @@ Page order: hero → worked with → the films → campaigns → what i do → a
   day Ateh buys it, one find-and-replace of `https://ateh-portfolio.vercel.app`
   flips the whole site over. **Buying it is Ateh's to do — never buy a domain for
   them.**
+
+- **The favicon is Ateh's face** (Ateh, 2 Jan), cropped from **`assets/profile.jpg`**
+  — the selfie with the cap. **Never `portrait.jpg`**: it was used first and Ateh
+  rejected it by name. Two real files, `assets/favicon-32.png` and
+  `assets/favicon-180.png` (also the `apple-touch-icon`), cropped with ffmpeg and
+  repeated in all eight pages' `<head>`. It replaced a blue play-button SVG data URI.
 
 ## Page weight
 

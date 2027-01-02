@@ -68,7 +68,8 @@ https://ateh-portfolio.vercel.app/speaking/
 - [Portfolio](https://ateh-portfolio.vercel.app/): films, campaigns, services, about, awards and press, contact
 - [Ventures](https://ateh-portfolio.vercel.app/ventures/): Onscript and Cinematic Streak
 - [Speaking](https://ateh-portfolio.vercel.app/speaking/): talks, workshops and events Ateh has spoken at or hosted, with what each one covered
-- [Free resources](https://ateh-portfolio.vercel.app/resources/): a personal sound effect pack, a typography pack, and Edit with Claude, an agent that learns how you edit and edits for you. Free; gated behind an X follow and an email.
+- [The startup video playbook](https://ateh-portfolio.vercel.app/resources/playbook/): a free, ungated method for running a video campaign at a startup without an agency — pick one countable action, name the barrier stopping it and mark whether it is stated or a guess, build the cut around that barrier, distribute where the buyer already is, and measure the action rather than the views. Includes where AI genuinely helps in editing (transcript-first assembly, finding usable takes, second versions, caption and cleanup passes) and where it does not (deciding what the video is for, which take has the feeling, timing).
+- [Free resources](https://ateh-portfolio.vercel.app/resources/): the playbook above, plus a personal sound effect pack, a typography pack, and Edit with Claude, an agent that learns how you edit and edits for you. The playbook is open to everyone; the packs ask for an X follow and an email.
 
 ## Based in
 
