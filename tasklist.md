@@ -2054,9 +2054,11 @@ at the unreachable host.
       over the security and cache headers from `vercel.json`.
 
 **Found while doing it, and it is Ateh's call, not mine:**
-- [ ] `ifeanyi-ugoji.netlify.app` is **live**, public and indexable — an old
-      portfolio titled *"Ifeanyi Ugoji portfolio"* with `<h1>Ifeanyi Ugoji`,
-      under the name Ateh does not go by. Not this repo. Delete it?
+- [x] ~~An old `ifeanyi-ugoji.netlify.app` site~~ — **not Ateh's, dropped.**
+      The Netlify MCP connector is signed in to a different person's account,
+      which is also why `ateh-portfolio` never appeared in its project list.
+      Ateh's site is on Ateh's own account. Judge the deploy from the live URL,
+      never from those tools, and leave that account's other sites alone.
 - [ ] Search Console / Bing: the verified property must be the **Netlify** URL
       now. `SEARCH-CONSOLE.md` still says Vercel in places.
 - [ ] When `atehofficial.com` is bought, one find-and-replace of
